@@ -1716,7 +1716,7 @@ The step 5 prototype build (branch `step-5-pages`, 16 December 2026) adds intera
 | P-S13 | KeyTakeaways heading reads "In brief" / "Lyhyesti" | 6.7.3 ("Key takeaways" working label) | Solita; Bouvet ("Kort oppsummert") | Choose the label `[Copy]` | Nordic Helios owner + Finnish reviewer |
 | P-S14 | Footer: oversized "Nordic Helios" wordmark that rises into view, an Aurora line drawn across the top edge, and one block per office with business ID `[Demo]` | 6.5.2 (one contact column, no wordmark) | Futurice, Columbia Road (offices), Nitor | Keep or drop each part | Brand lead |
 | P-S15 | "Reduce motion" toggle in the footer next to the accessibility statement. The choice is kept in `localStorage` (`nh-motion`), not a cookie, and needs no consent `[Verify with legal]` | 6.5.2, 6.6.2 (no toggle, no stored preference) | Nitor | Keep, and confirm the storage with legal | Legal + accessibility |
-| P-S16 | Team-builder and contact form show an inline success state with focus on its heading. No `/thank-you/` page in the prototype | 6.4.4 and 5.1 (thank-you page) | None | Inline state or thank-you page at build | Frontend lead + analytics |
+| P-S16 | Team-builder and contact form show an inline success state with focus on its heading. No `/thank-you/` page in the prototype | 6.4.4 and 5.1 (thank-you page) | None | **Decided 16 Dec 2026 by the team lead:** keep the inline state in the prototype. The thank-you page is a build item (C.9, OP12) | Frontend lead + analytics |
 | P-S17 | Consulting topics in the team-builder use the copy file's four topics (`docs/content/nordic-prototype-copy.md` 3.2) | 8.5 `tb.topic.*` strings | None | Pick one list | Nordic Helios owner |
 | P-S18 | Country field uses a short demo list (Nordic countries, then "Other") | 6.4.2 (full CLDR list) | None | Full list at build | Frontend lead |
 
@@ -2170,3 +2170,4 @@ Other open points for the build:
 - **OP9:** the interim agent and similarity tool for D22 are not yet named `[Verify with the AI lead]`.
 - **OP10:** the GTM container ID for nordichelios.com `[Verify]` (C.3).
 - **OP11:** the Nordic Helios legal entity name, for the footer copyright and the `publisher` field `[Verify]`.
+- **OP12:** build the thank-you page at `/thank-you/` and `/fi/kiitos/` (5.1, 6.4.4). The prototype keeps the inline success state (P-S16, decided 16 Dec 2026). At build, a successful submit from the team-builder and the contact form goes to this page, with focus on the H1 (AC-T4). The page is `noindex` (AC-T5b), left out of the sitemaps (C.2, AC-S4), and its page view counts as a fallback conversion (C.3). The response-time line stays `[Verify]` (8.1).
