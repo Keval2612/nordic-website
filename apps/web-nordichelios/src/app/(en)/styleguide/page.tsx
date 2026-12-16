@@ -13,9 +13,10 @@ import {
   type RefSwatch,
   type SemanticToken,
 } from "./data";
+import { ComponentsSection } from "./components-section";
 
 /*
- * Style guide (step 2). English only, noindex, not linked from any nav.
+ * Style guide (steps 2 and 3). English, with Finnish samples. Noindex, not linked from any nav.
  * Every hex value is read from src/styles/tokens.css and every ratio is
  * calculated with the WCAG formula when the page is built.
  */
@@ -406,6 +407,7 @@ export default function StyleGuidePage() {
                 ["type", "Type"],
                 ["spacing", "Spacing and radius"],
                 ["focus", "Focus ring"],
+                ["components", "Components"],
               ].map(([id, label]) => (
                 <li key={id}>
                   <a href={`#${id}`} className="text-link underline">
@@ -565,6 +567,8 @@ export default function StyleGuidePage() {
           />
         </div>
       </section>
+
+      <ComponentsSection />
     </main>
   );
 }

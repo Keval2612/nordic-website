@@ -1,0 +1,51 @@
+/*
+ * Component styles that utilities cannot express. Tier 2 tokens only.
+ * Imported by src/app/globals.css.
+ */
+
+@layer components {
+  /*
+   * Card with one stretched link (card.tsx). The link stays static, so its
+   * ::before covers the whole card and the card takes the click.
+   * The focus ring moves from the link to the card: the inner ring on the
+   * card's outline, the amber ring on the card's ::after (PRD 4.3.3).
+   */
+  .card-link {
+    position: static;
+  }
+
+  .card-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-control);
+  }
+
+  .card-link:is(:focus-visible, [data-focus-preview]) {
+    outline: none;
+  }
+
+  .card-link:is(:focus-visible, [data-focus-preview])::after {
+    content: none;
+  }
+
+  .card:has(.card-link:is(:focus-visible, [data-focus-preview])) {
+    outline: 2px solid var(--color-focus-inner);
+    outline-offset: 2px;
+  }
+
+  .card:has(.card-link:is(:focus-visible, [data-focus-preview]))::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    outline: 3px solid var(--color-focus-outer);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  @media (forced-colors: active) {
+    .card:has(.card-link:is(:focus-visible, [data-focus-preview]))::after {
+      outline-color: CanvasText;
+    }
+  }
+}

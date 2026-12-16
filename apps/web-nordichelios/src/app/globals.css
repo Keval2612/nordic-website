@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../components/ui/ui.css";
 
 /*
  * Base styles. Every value comes from a Tier 2 token (src/styles/tokens.css).
