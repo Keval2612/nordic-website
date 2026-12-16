@@ -7,7 +7,7 @@ Goal: build an evidence base for the Nordic Helios visual direction. Extra focus
 
 Steps:
 
-1. Read `CLAUDE.md` and `helios-inspiration-board.html`. Note which reference sites are already covered there (Reaktor, Futurice, Nortal and others) so you build on them, not repeat them.
+1. Read `CLAUDE.md` and `docs/reference/helios-inspiration-board.html`. Note which reference sites are already covered there (Reaktor, Futurice, Nortal and others) so you build on them, not repeat them.
 
 2. Use the `nordic-design-researcher` subagent. Split the work into parallel runs if useful:
    - **Run A, Finnish tech and consultancy sites.** Start from: Reaktor, Futurice, Solita, Nitor, Vincit, Gofore, Siili, Eficode, Columbia Road, Tietoevry.

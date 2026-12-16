@@ -7,7 +7,7 @@ Write the Nordic Helios frontend PRD. Version: $ARGUMENTS (default v0.1).
 
 ## Before writing
 
-1. Read `CLAUDE.md`, all four source documents in this folder, and everything in `docs/research/`.
+1. Read `CLAUDE.md`, all four source documents in `docs/reference/`, and everything in `docs/research/`.
 2. If `docs/research/` is empty, stop and tell me to run `/nordic-research` first.
 3. Use the template at `docs/templates/PRD_TEMPLATE.md`. Keep every section. Write "Not applicable" with a reason rather than deleting one.
 4. Show me the outline, the palette direction you recommend (and why) and the list of open decisions. Wait for my approval before writing the file.

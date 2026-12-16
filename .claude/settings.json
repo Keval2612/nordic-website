@@ -7,10 +7,7 @@
       "Edit(./docs/**)"
     ],
     "deny": [
-      "Edit(./Helios brand kit*)",
-      "Edit(./Helios websites*)",
-      "Edit(./HELIOS_GROUP*)",
-      "Edit(./helios-inspiration-board*)",
+      "Edit(./docs/reference/**)",
       "Read(./.env)",
       "Read(./.env.*)"
     ]

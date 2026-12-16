@@ -2,16 +2,16 @@
 
 This folder is the working space for the Nordic Helios (nordichelios.com) frontend revamp. The first deliverable is a PRD. Code comes later, inside the group Next.js monorepo as `apps/web-nordichelios`.
 
-## Source documents in this folder (read before any PRD or design work)
+## Source documents in `docs/reference/` (read before any PRD or design work)
 
 | File | What it holds | Authority |
 |---|---|---|
-| `Helios websites website-wise phase delivery plan*.md` | Phases, target site map, launch scope for Nordic Helios (Website 1) | Highest for scope and pages |
-| `HELIOS_GROUP_WEB_ECOSYSTEM_ARCHITECTURE*.md` | Stack, monorepo, tokens, components, SEO, i18n, NFRs | Highest for tech decisions |
-| `Helios brand kit v0.1.html` | Masterbrand palette, type, logo rules, UI tokens, voice, naming | Proposal (v0.1), source of the Helios "secondary" layer |
-| `helios-inspiration-board.html` | Audit of current sites, 12 reference sites, six design moves | Direction, not spec |
+| `docs/reference/Helios websites website-wise phase delivery plan*.md` | Phases, target site map, launch scope for Nordic Helios (Website 1) | Highest for scope and pages |
+| `docs/reference/HELIOS_GROUP_WEB_ECOSYSTEM_ARCHITECTURE*.md` | Stack, monorepo, tokens, components, SEO, i18n, NFRs | Highest for tech decisions |
+| `docs/reference/Helios brand kit v0.1.html` | Masterbrand palette, type, logo rules, UI tokens, voice, naming | Proposal (v0.1), source of the Helios "secondary" layer |
+| `docs/reference/helios-inspiration-board.html` | Audit of current sites, 12 reference sites, six design moves | Direction, not spec |
 
-Research and PRD outputs go in `docs/`. Never edit the four source files.
+The four source files are kept locally in `docs/reference/` and are not committed (see `.gitignore`). Research and PRD outputs go in `docs/`. Never edit the four source files.
 
 ## What is already decided (do not re-open)
 

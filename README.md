@@ -65,6 +65,7 @@ All other scripts then work with the normal `pnpm` command.
 ├── docs/
 │   ├── prd/                     Product requirements (current: v0.3)
 │   ├── content/                 Prototype copy
+│   ├── reference/               Group reference documents (local only, not committed)
 │   ├── research/                Nordic B2B design research
 │   └── templates/
 ├── package.json                 Workspace root scripts
@@ -82,4 +83,4 @@ Montserrat (500, 600) and Inter (variable) are self-hosted at build time through
 - Content folder: [docs/content/](docs/content/)
 - Research: [docs/research/](docs/research/)
 
-The four group reference documents (brand kit, delivery plan, ecosystem architecture, inspiration board) stay local and are not committed.
+Reference documents (brand kit, delivery plan, ecosystem architecture, inspiration board) are kept locally in `docs/reference/` and are not in the repo.

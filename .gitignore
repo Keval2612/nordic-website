@@ -33,8 +33,5 @@ desktop.ini
 # Claude Code local settings
 .claude/settings.local.json
 
-# Reference source files: kept locally, never committed
-/Helios brand kit v0.1.html
-/Helios websites website-wise phase delivery plan 1.md
-/HELIOS_GROUP_WEB_ECOSYSTEM_ARCHITECTURE 1.md
-/helios-inspiration-board.html
+# Reference source documents: kept locally, never committed
+/docs/reference/

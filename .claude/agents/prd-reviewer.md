@@ -1,6 +1,6 @@
 ---
 name: prd-reviewer
-description: Reviews a PRD in docs/prd against the four source documents and the research. Use after a PRD draft exists.
+description: Reviews a PRD in docs/prd against the four source documents in docs/reference/ and the research. Use after a PRD draft exists.
 tools: Read, Glob, Grep
 ---
 

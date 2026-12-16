@@ -698,6 +698,6 @@ All checked on 16 December 2026. CSS file paths for each hex value are listed in
 - Microlink API: https://api.microlink.io/
 
 **Internal sources**
-- `helios-inspiration-board.html` (checked 11 December 2026)
-- `Helios brand kit v0.1.html`
+- `docs/reference/helios-inspiration-board.html` (checked 11 December 2026)
+- `docs/reference/Helios brand kit v0.1.html`
 - `CLAUDE.md`
