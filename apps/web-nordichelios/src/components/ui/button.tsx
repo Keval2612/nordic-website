@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cx, surfaceAttr, type Tone } from "./cx";
-import { SpinnerIcon } from "./icons";
+import { ArrowRightIcon, SpinnerIcon } from "./icons";
 
 /*
  * Button (PRD 4.3.3, 4.3.4, 6.4.4).
@@ -11,8 +11,8 @@ import { SpinnerIcon } from "./icons";
  * then gets the 1px Paper border (P5) and the secondary turns Paper.
  *
  * States
- *   hover    label underline. The darker red hover token is [Verify] (4.3.4).
- *   active   thicker underline. The pressed inset style is [Verify] (4.3.4).
+ *   hover    primary darkens to #A82E23, secondary fills (Proposed, step 5).
+ *   active   same colour plus a 2% press scale (Proposed, step 5).
  *   focus    two-part ring from globals.css.
  *   disabled native `disabled`, dashed and muted. Not used by the
  *            team-builder, which validates on press instead (4.3.4, 6.4.3).
@@ -27,6 +27,8 @@ type Variant = "primary" | "secondary";
 
 type CommonProps = {
   variant?: Variant;
+  /** Adds an arrow that slides on hover. */
+  arrow?: boolean;
   tone?: Tone;
   children: ReactNode;
   className?: string;
@@ -47,27 +49,44 @@ export type ButtonAsLinkProps = CommonProps &
 
 export type ButtonProps = ButtonAsButtonProps | ButtonAsLinkProps;
 
-const base =
-  "relative inline-flex min-h-control max-w-full cursor-pointer items-center justify-center gap-8 rounded-control border px-24 py-8 text-center text-button wrap-break-word underline-offset-[0.15em] [--focus-ring-edge:1px] " +
-  "hover:underline active:underline active:decoration-2 data-[preview=hover]:underline data-[preview=active]:underline data-[preview=active]:decoration-2";
+const motion =
+  "transition-[background-color,color,border-color,box-shadow,scale] duration-(--motion-duration-fast) ease-(--motion-ease-out)";
 
+const base = cx(
+  "group relative inline-flex min-h-control max-w-full cursor-pointer items-center justify-center gap-8 rounded-control border px-24 py-8 text-center text-button wrap-break-word [--focus-ring-edge:1px]",
+  motion,
+  // Subtle press (Proposed, step 5). Duration-based, so it is instant under reduced motion.
+  "active:scale-[0.98] data-[preview=active]:scale-[0.98] disabled:pointer-events-none aria-disabled:active:scale-100",
+);
+
+/* Hover and pressed (Proposed, step 5): primary darkens to
+   color.action.primary.bgHover (#A82E23, white text 6.82:1); secondary
+   fills with its border colour. */
 const variantClass: Record<Variant, Record<Tone, string>> = {
   primary: {
-    light: "border-action-primary-edge bg-action-primary text-action-primary-fg",
-    dark: "border-action-primary-edge bg-action-primary text-action-primary-fg",
+    light:
+      "border-action-primary-edge bg-action-primary text-action-primary-fg hover:bg-action-primary-hover active:bg-action-primary-hover data-[preview=hover]:bg-action-primary-hover data-[preview=active]:bg-action-primary-hover",
+    dark: "border-action-primary-edge bg-action-primary text-action-primary-fg hover:bg-action-primary-hover active:bg-action-primary-hover data-[preview=hover]:bg-action-primary-hover data-[preview=active]:bg-action-primary-hover",
   },
   secondary: {
     light:
-      "border-action-secondary bg-transparent text-ink-brand hover:shadow-[inset_0_0_0_1px_var(--color-action-secondary-border)] data-[preview=hover]:shadow-[inset_0_0_0_1px_var(--color-action-secondary-border)]",
-    dark: "border-action-secondary-on-deep bg-transparent text-ink-on-deep hover:shadow-[inset_0_0_0_1px_var(--color-action-secondary-border-on-deep)] data-[preview=hover]:shadow-[inset_0_0_0_1px_var(--color-action-secondary-border-on-deep)]",
+      "border-action-secondary bg-transparent text-ink-brand hover:bg-surface-deep hover:text-ink-on-deep data-[preview=hover]:bg-surface-deep data-[preview=hover]:text-ink-on-deep data-[preview=active]:bg-surface-deep data-[preview=active]:text-ink-on-deep",
+    dark: "border-action-secondary-on-deep bg-transparent text-ink-on-deep hover:bg-surface-page hover:text-ink-brand data-[preview=hover]:bg-surface-page data-[preview=hover]:text-ink-brand data-[preview=active]:bg-surface-page data-[preview=active]:text-ink-brand",
   },
 };
 
 const disabledClass: Record<Tone, string> = {
   light:
-    "disabled:cursor-not-allowed disabled:border-dashed disabled:border-input disabled:bg-surface-subtle disabled:text-ink-meta disabled:no-underline disabled:shadow-none",
-  dark: "disabled:cursor-not-allowed disabled:border-dashed disabled:border-ink-secondary-on-deep disabled:bg-transparent disabled:text-ink-secondary-on-deep disabled:no-underline disabled:shadow-none",
+    "disabled:cursor-not-allowed disabled:border-dashed disabled:border-input disabled:bg-surface-subtle disabled:text-ink-meta",
+  dark: "disabled:cursor-not-allowed disabled:border-dashed disabled:border-ink-secondary-on-deep disabled:bg-transparent disabled:text-ink-secondary-on-deep",
 };
+
+/** Arrow that slides on hover (Proposed, step 5). Decorative. */
+export function ButtonArrow() {
+  return (
+    <ArrowRightIcon className="size-16 shrink-0 transition-transform duration-(--motion-duration-fast) ease-(--motion-ease-out) group-hover:translate-x-4 group-data-[preview=hover]:translate-x-4" />
+  );
+}
 
 export function buttonClass(
   variant: Variant = "primary",
@@ -79,10 +98,11 @@ export function buttonClass(
 
 export function Button(props: ButtonProps) {
   if (props.href !== undefined) {
-    const { variant, tone, className, children, ...rest } = props;
+    const { variant, tone, className, children, arrow, ...rest } = props;
     return (
       <Link {...rest} {...surfaceAttr(tone)} className={buttonClass(variant, tone, className)}>
         <span className="min-w-0">{children}</span>
+        {arrow && <ButtonArrow />}
       </Link>
     );
   }
@@ -96,6 +116,7 @@ export function Button(props: ButtonProps) {
     loadingLabel,
     type = "button",
     onClick,
+    arrow,
     ...rest
   } = props;
 
@@ -111,6 +132,7 @@ export function Button(props: ButtonProps) {
     >
       {loading && <SpinnerIcon className="size-16 shrink-0" />}
       <span className="min-w-0">{loading ? (loadingLabel ?? children) : children}</span>
+      {arrow && !loading && <ButtonArrow />}
     </button>
   );
 }

@@ -29,6 +29,7 @@
   /* Helios base (brand kit v0.1) */
   --color-ref-navy-900: #00334c; /* Helios Navy */
   --color-ref-red-600: #c8372a; /* Helios Red */
+  --color-ref-red-700: #a82e23; /* Proposed (step 5, project owner): hover and pressed red. White text 6.82:1 */
   --color-ref-amber-400: #f5a623; /* Sun Amber */
   --color-ref-ink-950: #0b1f2a; /* Ink */
   --color-ref-slate-600: #5a6b74; /* Slate */
@@ -75,6 +76,8 @@
 
   /* Actions. Helios Red is the only action colour (4.3.5 rule 1). */
   --color-action-primary-bg: var(--color-ref-red-600);
+  /* Proposed, closes PRD 4.3.4 [Verify] */
+  --color-action-primary-bg-hover: var(--color-ref-red-700);
   --color-action-primary-fg: var(--color-ref-white);
   --color-action-primary-border-on-deep: var(--color-ref-nordic-paper);
   --color-action-secondary-border: var(--color-ref-navy-900);
@@ -95,6 +98,10 @@
 
   /* Decoration only. Never text, never on light grounds. */
   --color-decor-aurora: var(--color-ref-nordic-aurora);
+  /* Proposed (step 5): the hero sun glow, red core to amber halo. Decoration
+     only, on Navy only (brand kit "sun as light", inspiration board move 3). */
+  --color-decor-sun-core: var(--color-ref-red-600);
+  --color-decor-sun-halo: var(--color-ref-amber-400);
 
   /* ------------------------------------------------------------------ */
   /* Tier 3: component tokens (PRD 4.3.2, Proposed, v0.3)               */
@@ -134,9 +141,19 @@
   --nav-gap: var(--space-24);
   --nav-item-padding-x: var(--space-8);
 
-  /* Motion: motion.duration.enter is [Verify] in PRD 4.3.6, so no value
-     is set here. Every motion token must resolve to 0 under
-     prefers-reduced-motion: reduce when it is added. */
+  /* Motion (Proposed, step 5, project owner; PRD 4.3.6 had [Verify]).
+     Every duration resolves to 0 under prefers-reduced-motion: reduce and
+     under the site "Reduce motion" toggle (see "Reduced motion" below). */
+  --motion-duration-fast: 150ms; /* hover, press, colour */
+  --motion-duration-base: 250ms; /* header, panels, card lift */
+  --motion-duration-slow: 400ms; /* reveals */
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* calm ease-out, no overshoot */
+  --motion-reveal-distance: var(--space-16);
+
+  /* Elevation (Proposed, step 5): soft shadow for card hover and the
+     scrolled header. Ink at low opacity, decorative only. */
+  --shadow-soft: 0 var(--space-8) var(--space-24)
+    color-mix(in srgb, var(--color-ref-ink-950) 12%, transparent);
 
   /* ------------------------------------------------------------------ */
   /* Typography (PRD 4.4.1)                                             */
@@ -212,6 +229,9 @@
   --leading-*: initial;
   --container-*: initial;
   --breakpoint-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
 
   /* Tokens whose names already fit Tailwind are defined here once.
      `static` keeps each on :root even before a class uses it. */
@@ -271,6 +291,7 @@
   /* Actions: bg-action-primary, text-action-primary-fg,
      border-action-primary-edge (context, P5), border-action-secondary … */
   --color-action-primary: var(--color-action-primary-bg);
+  --color-action-primary-hover: var(--color-ref-red-700); /* = color.action.primary.bgHover */
   --color-action-primary-fg: var(--color-ref-white); /* = color.action.primary.fg */
   --color-action-primary-edge: var(--action-primary-edge);
   --color-action-secondary: var(--color-action-secondary-border);
@@ -283,6 +304,9 @@
   /* Feedback: text-error, text-success */
   --color-error: var(--color-feedback-error);
   --color-success: var(--color-feedback-success);
+
+  /* Elevation (Proposed, step 5): shadow-lift */
+  --shadow-lift: var(--shadow-soft);
 
   /* Decoration only: border-decor-aurora */
   --color-decor-aurora: var(--color-ref-nordic-aurora); /* = color.decor.aurora */
@@ -361,4 +385,26 @@
   --text-proof--line-height: var(--type-proof-line-height);
   --text-proof--letter-spacing: var(--tracking-tight);
   --text-proof--font-weight: var(--font-weight-semibold);
+}
+
+/* -------------------------------------------------------------------- */
+/* Reduced motion (PRD 4.3.6, 9.1). Every motion token resolves to 0.   */
+/* data-motion="reduce" is set on <html> by the footer "Reduce motion"  */
+/* toggle (Proposed, Nitor pattern).                                    */
+/* -------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0ms;
+    --motion-duration-base: 0ms;
+    --motion-duration-slow: 0ms;
+    --motion-reveal-distance: 0px;
+  }
+}
+
+:root[data-motion="reduce"] {
+  --motion-duration-fast: 0ms;
+  --motion-duration-base: 0ms;
+  --motion-duration-slow: 0ms;
+  --motion-reveal-distance: 0px;
 }

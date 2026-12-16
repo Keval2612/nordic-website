@@ -30,7 +30,15 @@ type FrameCopy = {
   groupTitle: string;
   groupLine: string;
   nav: NavItem[];
+  /** Header "How can we help?" panel (Proposed, step 5; Reaktor, L&T). */
+  helpTitle: string;
+  helpChips: { label: string; intent?: Intent; href?: string }[];
+  reduceMotion: string;
+  officesTitle: string;
 };
+
+/** Team-builder intents (PRD 6.4.2). */
+export type Intent = "team" | "consulting" | "general";
 
 function nav(locale: Locale, labels: [string, string, string, string, string, string]): NavItem[] {
   const hrefs = [
@@ -55,6 +63,15 @@ export const frameCopy: Record<Locale, FrameCopy> = {
     logoHome: "home",
     groupTitle: "Part of Helios Group",
     groupLine: "Nordic Helios is part of Helios Group.",
+    helpTitle: "How can we help?",
+    helpChips: [
+      { label: "A dedicated team", intent: "team" },
+      { label: "Tech consulting", intent: "consulting" },
+      { label: "Something else", intent: "general" },
+      { label: "See references", href: pages.references.en },
+    ],
+    reduceMotion: "Reduce motion",
+    officesTitle: "Offices",
     nav: nav("en", [
       "Dedicated teams",
       "Tech consulting",
@@ -74,6 +91,17 @@ export const frameCopy: Record<Locale, FrameCopy> = {
     logoHome: "etusivu",
     groupTitle: "Osa Helios Groupia",
     groupLine: "Nordic Helios on osa Helios Groupia.",
+    // "Miten voimme auttaa?" is the copy file's contact-form label (section 4.2).
+    helpTitle: "Miten voimme auttaa?",
+    helpChips: [
+      { label: "Oma kehitystiimi", intent: "team" },
+      { label: "Teknologiakonsultointi", intent: "consulting" },
+      { label: "Jotain muuta", intent: "general" },
+      { label: "Katso referenssit", href: pages.references.fi },
+    ],
+    // Not in PRD 8.5: draft [FI review].
+    reduceMotion: "Vähennä liikettä",
+    officesTitle: "Toimistot",
     nav: nav("fi", [
       "Omistautuneet tiimit",
       "Teknologiakonsultointi",
@@ -112,14 +140,29 @@ export const english = {
   ] as const,
   /** No route yet: PRD 6.5.2 marks it [Verify: does a group channel exist]. */
   whistleblowing: "Whistleblowing channel [Verify]",
-  /** [Demo] Office details are not confirmed (D4, CLAUDE.md conflict 4). */
-  office: {
-    marker: "[Demo] Group contact details until the Nordic office is confirmed",
-    lines: ["Street address [Verify]", "Postcode and city [Verify]"],
-    phone: "+XXX XX XXX XXXX",
-    email: "hello@example.com",
-    businessId: "Business ID (Y-tunnus): XXXXXXX-X",
-  },
+  /**
+   * [Demo] Per-office contact blocks (Proposed, step 5; Columbia Road,
+   * Nitor). No office is confirmed (D4, CLAUDE.md conflict 4): every line
+   * is a placeholder, and the group details are the default.
+   */
+  offices: [
+    {
+      name: "Nordic office [Demo]",
+      note: "City [Verify] (PRD names Tampere, unconfirmed)",
+      lines: ["Street address [Verify]", "Postcode and city [Verify]"],
+      phone: "+XXX XX XXX XXXX",
+      email: "hello@example.com",
+      businessId: "Business ID (Y-tunnus): XXXXXXX-X",
+    },
+    {
+      name: "Group contact [Demo]",
+      note: "Default until the Nordic office is confirmed (D4)",
+      lines: ["Street address [Verify]", "Postcode and city [Verify]"],
+      phone: "+XXX XX XXX XXXX",
+      email: "group@example.com",
+      businessId: "Company ID: [Verify]",
+    },
+  ],
   /** [Verify: entity name, from the legal baseline, delivery plan S2] */
   copyright: "© 2026 [legal entity, Verify]",
   /**

@@ -52,10 +52,21 @@ export function Card({
       data-surface="light"
       className={cx(
         "card group relative flex h-full flex-col rounded-control bg-surface text-ink",
+        // Hover lift and soft shadow (Proposed, step 5; PRD 6.3.4 says no
+        // movement). Only linked cards lift.
+        link &&
+          "transition-[translate,box-shadow] duration-(--motion-duration-base) ease-(--motion-ease-out) hover:-translate-y-4 hover:shadow-lift has-[.card-link:focus-visible]:-translate-y-4",
         className,
       )}
     >
-      {media && <div className="overflow-hidden rounded-t-control">{media}</div>}
+      {media && (
+        <div className="overflow-hidden rounded-t-control">
+          {/* Slight image zoom on hover (Proposed, step 5). */}
+          <div className="transition-transform duration-(--motion-duration-slow) ease-(--motion-ease-out) group-hover:scale-[1.03]">
+            {media}
+          </div>
+        </div>
+      )}
       <div className="flex flex-1 flex-col gap-12 p-24">
         {eyebrow && <p className="text-ui wrap-break-word text-ink-meta">{eyebrow}</p>}
         <Heading id={titleId} className="text-h3 wrap-break-word text-ink-brand">
@@ -72,7 +83,7 @@ export function Card({
               className="card-link inline-flex max-w-full items-center gap-8 rounded-control text-button wrap-break-word text-link underline decoration-1 underline-offset-[0.15em] group-hover:decoration-2"
             >
               <span className="min-w-0">{link.label}</span>
-              <ArrowRightIcon className="size-16 shrink-0" />
+              <ArrowRightIcon className="size-16 shrink-0 transition-transform duration-(--motion-duration-fast) ease-(--motion-ease-out) group-hover:translate-x-4" />
             </NextLink>
           </p>
         )}

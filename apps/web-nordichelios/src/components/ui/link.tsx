@@ -24,8 +24,11 @@ const toneClass: Record<Tone, string> = {
   dark: "text-link-on-deep",
 };
 
+/* Animated underline (Proposed, step 5): the line thickens and drops a
+   little on hover. Durations are motion tokens, so it is instant under
+   reduced motion. */
 const underline =
-  "underline decoration-1 underline-offset-[0.15em] hover:decoration-2 data-[preview=hover]:decoration-2";
+  "underline decoration-1 underline-offset-[0.15em] transition-[text-decoration-thickness,text-underline-offset] duration-(--motion-duration-fast) ease-(--motion-ease-out) hover:decoration-2 hover:underline-offset-[0.25em] data-[preview=hover]:decoration-2 data-[preview=hover]:underline-offset-[0.25em]";
 
 export function TextLink({ tone, className, ...rest }: LinkProps) {
   return (
@@ -43,14 +46,15 @@ export function ArrowLink({ tone, className, children, ...rest }: LinkProps) {
       {...rest}
       {...surfaceAttr(tone)}
       className={cx(
-        "inline-flex min-h-control max-w-full items-center gap-8 rounded-control text-button wrap-break-word",
+        "group inline-flex min-h-control max-w-full items-center gap-8 rounded-control text-button wrap-break-word",
         underline,
         toneClass[tone ?? "light"],
         className,
       )}
     >
       <span className="min-w-0">{children}</span>
-      <ArrowRightIcon className="size-16 shrink-0" />
+      {/* The arrow slides on hover (Proposed, step 5). */}
+      <ArrowRightIcon className="size-16 shrink-0 transition-transform duration-(--motion-duration-fast) ease-(--motion-ease-out) group-hover:translate-x-4 group-data-[preview=hover]:translate-x-4" />
     </NextLink>
   );
 }

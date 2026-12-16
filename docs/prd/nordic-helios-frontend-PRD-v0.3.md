@@ -1695,6 +1695,31 @@ Each criterion is testable on the prototype. "Both languages" means EN and FI. C
 | D25 | Reference and source link targets at launch | Current live URLs (interim) re-pointed later; or wait for final canonicals | Interim live URLs confirmed by the group content lead and tracked as `interim`, with re-pointing at Website 4 and 5 launch and the link checks in C.6.2. Launch is not blocked; target 3 references `[Verify]`. | Build | Build content freeze | Group content lead + Nordic Helios owner |
 | D26 | Nordic SEO/GEO content file (new in v0.3) | Supplied before the build, or during it | Supplied later; replaces placeholder copy on Home, Contact and case studies block by block (8.6). The prototype keeps demo copy until then. | Build | Build content freeze `[Verify: date]` | Nordic Helios owner |
 
+### 11.1 Proposed departures in the step 5 prototype (for the team lead)
+
+The step 5 prototype build (branch `step-5-pages`, 16 December 2026) adds interaction patterns that the project owner asked for. Where a pattern departs from this PRD, it is built, marked **Proposed** in the code, and listed here. Each one needs a keep or drop decision before the build. The reference site is the one recorded in `docs/research/` or the inspiration board; "none" means the pattern has no reference source.
+
+| # | Pattern in the prototype | Departs from | Reference | Decision needed | Owner |
+|---|---|---|---|---|---|
+| P-S1 | Header is transparent over the home hero, then solid Paper with a soft shadow after scrolling | 6.1 (solid header, not transparent over the hero) | Common on the reviewed sites; none specific | Keep or drop | Frontend lead + brand lead |
+| P-S2 | Header hides on scroll down and returns on scroll up. Never hides near the top, with focus inside it, or with a panel open | 6.1 (no hide-on-scroll) | Systematic | Keep or drop. Check with a screen magnifier user | Frontend lead + accessibility |
+| P-S3 | The header CTA opens a "How can we help?" panel with topic chips that start the team-builder at the right intent. The drawer shows the same chips | 6.1 and D8 (CTA is a plain link to the team-builder) | Reaktor; L&T Technology Services (inspiration board move 6) | Keep the panel, or return to a plain link | Nordic Helios owner |
+| P-S4 | Motion tokens: 150, 250 and 400 ms and one ease-out curve; every value is 0 under reduced motion | 4.3.6 (no motion tokens) | None | Approve the tokens | Design system lead |
+| P-S5 | Hover and pressed red `#A82E23` (`color.action.primary.bgHover`), white text 6.82:1. Secondary buttons fill on hover; a 0.98 press scale | 4.3.4 (hover red `[Verify]`; underline on hover) | Supplied by the project owner | Approve the value for the brand kit | Group brand lead |
+| P-S6 | Animated link underline and sliding arrows | 4.3.2, 4.3.3 (static states) | None | Keep or drop | Design system lead |
+| P-S7 | Linked cards lift 4px with a soft shadow (`shadow.soft`); media zooms slightly | 6.3.4 and 6.7.2 (border to 2px Navy, no movement, no shadow) | None | Keep or drop | Brand lead |
+| P-S8 | Reference cards carry an abstract sun-light graphic on Navy (decoration, no photo) | 6.3.3 (no image at launch) | None; outcome-first title from Twoday, metric on the card from Solita | Keep the graphic or remove it | Brand lead |
+| P-S9 | Sections fade up once when they enter the viewport. Only content below the fold is hidden first, never the H1 | 4.3.6 (no reveal motion) | None | Keep or drop | Frontend lead |
+| P-S10 | The hero sun glow rises once on load; three Aurora lines draw across the hero. New decoration tokens `color.decor.sunCore` (Red) and `color.decor.sunHalo` (Amber), Navy only | 4.6.2 (static glow); 4.3.2 (no sun decoration tokens) | Valtech (orb, inspiration board); Nitor (glow lines) | Approve the motion and the two tokens | Group brand lead |
+| P-S11 | Proof figures count up once when visible. Placeholder figures stay static, so the prototype shows no count-up | 6.2.3 (no count-up) | Futurice | Keep or drop. Check INP | Frontend lead |
+| P-S12 | Reading-progress bar (Navy) on article pages, driven by a scroll listener | 9.2 (no scroll-tracking script on articles) | None | Keep or drop. It sends no data | Frontend lead |
+| P-S13 | KeyTakeaways heading reads "In brief" / "Lyhyesti" | 6.7.3 ("Key takeaways" working label) | Solita; Bouvet ("Kort oppsummert") | Choose the label `[Copy]` | Nordic Helios owner + Finnish reviewer |
+| P-S14 | Footer: oversized "Nordic Helios" wordmark that rises into view, an Aurora line drawn across the top edge, and one block per office with business ID `[Demo]` | 6.5.2 (one contact column, no wordmark) | Futurice, Columbia Road (offices), Nitor | Keep or drop each part | Brand lead |
+| P-S15 | "Reduce motion" toggle in the footer next to the accessibility statement. The choice is kept in `localStorage` (`nh-motion`), not a cookie, and needs no consent `[Verify with legal]` | 6.5.2, 6.6.2 (no toggle, no stored preference) | Nitor | Keep, and confirm the storage with legal | Legal + accessibility |
+| P-S16 | Team-builder and contact form show an inline success state with focus on its heading. No `/thank-you/` page in the prototype | 6.4.4 and 5.1 (thank-you page) | None | Inline state or thank-you page at build | Frontend lead + analytics |
+| P-S17 | Consulting topics in the team-builder use the copy file's four topics (`docs/content/nordic-prototype-copy.md` 3.2) | 8.5 `tb.topic.*` strings | None | Pick one list | Nordic Helios owner |
+| P-S18 | Country field uses a short demo list (Nordic countries, then "Other") | 6.4.2 (full CLDR list) | None | Full list at build | Frontend lead |
+
 ---
 
 ## 12. Traceability

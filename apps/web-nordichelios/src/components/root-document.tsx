@@ -6,6 +6,8 @@ import type { Locale } from "@/lib/i18n";
 import { PrototypeStrip } from "@/components/prototype-strip";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
+import { MotionProvider } from "@/components/motion/motion-provider";
+import { motionInitScript } from "@/components/motion/motion";
 
 /**
  * Prototype pages are never indexable (PRD 2.4, rule 7). The same rule is
@@ -27,7 +29,17 @@ export const noindexMetadata: Metadata = {
  */
 export function RootDocument({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (
-    <html lang={locale} className={`${montserrat.variable} ${inter.variable} antialiased`}>
+    <html
+      lang={locale}
+      className={`${montserrat.variable} ${inter.variable} antialiased`}
+      // The motion script may add data-motion before hydration.
+      suppressHydrationWarning
+    >
+      {/* eslint-disable-next-line @next/next/no-head-element -- App Router root layout: an inline head script is supported here. */}
+      <head>
+        {/* Applies a stored "Reduce motion" choice before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: motionInitScript }} />
+      </head>
       <body className="flex min-h-dvh flex-col bg-surface-page font-sans text-body text-ink">
         {/* First focusable element on every page (PRD 6.1, 9.1). */}
         <a
@@ -43,6 +55,7 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
           {children}
         </main>
         <SiteFooter locale={locale} />
+        <MotionProvider />
       </body>
     </html>
   );
