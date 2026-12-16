@@ -24,8 +24,11 @@ export function SunGlow({ className }: { className?: string }) {
       aria-hidden="true"
       className={cx("pointer-events-none absolute aspect-square rounded-full", className)}
       style={{
+        // Amber core, red ring, fading to Navy. Screen blending keeps the
+        // warm colours from turning muddy over Navy.
         background:
-          "radial-gradient(circle at center, color-mix(in srgb, var(--color-decor-sun-core) 55%, transparent) 0%, color-mix(in srgb, var(--color-decor-sun-halo) 30%, transparent) 32%, color-mix(in srgb, var(--color-decor-sun-halo) 8%, transparent) 52%, transparent 70%)",
+          "radial-gradient(circle at center, color-mix(in srgb, var(--color-decor-sun-halo) 70%, transparent) 0%, color-mix(in srgb, var(--color-decor-sun-core) 55%, transparent) 26%, color-mix(in srgb, var(--color-decor-sun-core) 18%, transparent) 46%, transparent 68%)",
+        mixBlendMode: "screen",
       }}
     />
   );

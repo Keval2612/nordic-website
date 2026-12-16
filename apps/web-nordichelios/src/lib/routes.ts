@@ -59,3 +59,8 @@ export function alternateHref(pathname: string, target: Locale): string {
 export function isCurrent(pathname: string, href: string): boolean {
   return !href.includes("#") && normalise(pathname) === normalise(href);
 }
+
+/** The id of a home page section, from its anchor (for example "tiimit"). */
+export function anchorId(key: keyof typeof anchors, locale: Locale): string {
+  return anchors[key][locale].split("#")[1];
+}

@@ -1,13 +1,7 @@
-import { Container, Section } from "@/components/ui";
-import { strings } from "@/lib/i18n";
+import { HomePage, homeMetadata } from "@/components/pages/home-page";
 
-/* Placeholder until step 5. */
-export default function HomePage() {
-  return (
-    <Section ground="paper">
-      <Container>
-        <h1>{strings.en.placeholder}</h1>
-      </Container>
-    </Section>
-  );
+export const metadata = homeMetadata("en");
+
+export default function Page() {
+  return <HomePage locale="en" />;
 }
