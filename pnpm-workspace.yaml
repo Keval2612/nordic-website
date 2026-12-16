@@ -1,0 +1,7 @@
+packages:
+  - "apps/*"
+
+# Native build scripts stay off unless needed (create-next-app defaults).
+allowBuilds:
+  sharp: false
+  unrs-resolver: false

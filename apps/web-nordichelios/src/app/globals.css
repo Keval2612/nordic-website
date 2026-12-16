@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/*
+ * Step 1: no design yet. Brand tokens (PRD 4.3) arrive in a later step.
+ * Only the two font families are wired so later steps can use
+ * `font-display` (Montserrat) and `font-sans` (Inter).
+ */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+}

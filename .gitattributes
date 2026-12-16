@@ -1,0 +1,9 @@
+# Normalise line endings to LF (matches .editorconfig and Prettier)
+* text=auto eol=lf
+
+*.ico binary
+*.png binary
+*.jpg binary
+*.avif binary
+*.webp binary
+*.woff2 binary

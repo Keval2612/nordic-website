@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js and build output
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files
+.env*
+!.env.example
+
+# Logs and caches
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.eslintcache
+.turbo/
+.vercel/
+coverage/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Reference source files: kept locally, never committed
+/Helios brand kit v0.1.html
+/Helios websites website-wise phase delivery plan 1.md
+/HELIOS_GROUP_WEB_ECOSYSTEM_ARCHITECTURE 1.md
+/helios-inspiration-board.html

@@ -1,0 +1,24 @@
+{
+  "name": "nordic-helios",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Nordic Helios front-end prototype (demo content, for senior approval)",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=26.15.0",
+    "pnpm": ">=10.34.10"
+  },
+  "scripts": {
+    "dev": "pnpm --filter web-nordichelios dev",
+    "build": "pnpm --filter web-nordichelios build",
+    "start": "pnpm --filter web-nordichelios start",
+    "lint": "pnpm --filter web-nordichelios lint",
+    "format": "pnpm --filter web-nordichelios format",
+    "format:check": "pnpm --filter web-nordichelios format:check",
+    "typecheck": "pnpm --filter web-nordichelios typecheck"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1"
+  }
+}

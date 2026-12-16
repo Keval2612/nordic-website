@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch",
+      "Read(./**)",
+      "Edit(./docs/**)"
+    ],
+    "deny": [
+      "Edit(./Helios brand kit*)",
+      "Edit(./Helios websites*)",
+      "Edit(./HELIOS_GROUP*)",
+      "Edit(./helios-inspiration-board*)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}
