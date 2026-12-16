@@ -35,3 +35,9 @@ desktop.ini
 
 # Reference source documents: kept locally, never committed
 /docs/reference/
+
+# Working drafts: kept locally, not committed
+/docs/prd/nordic-helios-frontend-PRD-v0.1.md
+/docs/prd/nordic-helios-frontend-PRD-v0.2.md
+/docs/research/_raw-*.md
+/docs/content/_current-site-raw.md

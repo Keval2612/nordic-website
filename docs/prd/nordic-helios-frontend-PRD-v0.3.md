@@ -726,7 +726,7 @@ The home section shows stories 1, 2 and 4 by default `[Verify with owner]`.
 |---|---|---|---|---|
 | 1. What do you need? | Engagement type | Radio cards | Yes | "A dedicated team" leads to intent `team`. "Tech consulting" leads to intent `consulting`. "Something else" leads to intent `general`. `[Copy]` |
 | 2. Team | Team size | Radio | Yes for `team`; skipped for `general` | 1 to 2, 3 to 5, 6 to 10, more than 10 `[Verify bands with sales]` |
-| 2. Team | Roles | Checkbox group | No | The nine roles on the current site's team-builder: business analyst, UI/UX designer, technical architect, backend developer, frontend developer, full-stack developer, mobile developer, tester, DevOps engineer (`docs/content/_current-site-raw.md`; strings in 8.5) |
+| 2. Team | Roles | Checkbox group | No | The nine roles on the current site's team-builder: business analyst, UI/UX designer, technical architect, backend developer, frontend developer, full-stack developer, mobile developer, tester, DevOps engineer (`docs/content/_current-site-raw.md` (local working file, not in the repo); strings in 8.5) |
 | 2. Consulting | Topic (Proposed) | Radio | Yes for `consulting` | Architecture, modernisation, data and AI, other `[Verify]` |
 | 3. Timing | Start timing | Radio | Yes (except `general`) | Within X weeks `[Demo]` (build: the facts-sheet value, 8.2), in 1 to 3 months, later, not sure yet |
 | 4. About you | Full name | Text, `autocomplete="name"` | Yes | 2 to 100 characters |

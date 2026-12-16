@@ -6,7 +6,7 @@
 |---|---|
 | Date | 16 December 2026 |
 | For | The Nordic Helios prototype (PRD v0.3, sections 2.4, 6 and 8) |
-| Source text | `docs/content/_current-site-raw.md` (nordichelios.com, fetched 16 December 2026) |
+| Source text | `docs/content/_current-site-raw.md` (local working file, not in the repo) (nordichelios.com, fetched 16 December 2026) |
 | Rules followed | Architecture section 20 (SEO, AEO, GEO); brand kit v0.1 voice ("an expert engineer explaining plainly to a busy buyer"); CLAUDE.md writing rules |
 | Replaced by | The official Nordic SEO/GEO content file (PRD 8.6, D26) |
 

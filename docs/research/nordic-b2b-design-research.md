@@ -3,8 +3,8 @@
 - **Date checked:** 16 December 2026, for every site below.
 - **Scope:** 18 Nordic B2B technology and consultancy websites. Ten are Finnish (Run A). Eight are from wider Nordic B2B (Run B).
 - **Raw evidence:** every hex value below is traced to a CSS file, variable or selector in the two raw files. Those files hold the full per-site evidence, file paths and selectors:
-  - [_raw-run-a-finnish.md](_raw-run-a-finnish.md)
-  - [_raw-run-b-nordic.md](_raw-run-b-nordic.md)
+  - `_raw-run-a-finnish.md` (local working file, not in the repo)
+  - `_raw-run-b-nordic.md` (local working file, not in the repo)
 - **Brand name:** "Nordic Helios" is used throughout. The brand name is an open decision (see the open points at the end).
 
 ## How this was done
