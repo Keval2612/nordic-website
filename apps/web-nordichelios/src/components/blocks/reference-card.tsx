@@ -79,11 +79,13 @@ export function ReferenceCard({
   const titleId = useId();
   const Heading = headingLevel;
   return (
-    <div className="flex h-full flex-col gap-12">
+    // display: contents, so the card and the related link sit in the
+    // parent <li> subgrid and align across a row.
+    <div className="contents">
       <article
         data-surface="light"
         className={cx(
-          "card group relative flex flex-1 flex-col rounded-control border border-input/40 bg-surface text-ink",
+          "card group relative flex flex-col rounded-control border border-input/40 bg-surface text-ink",
           "transition-[translate,box-shadow] duration-(--motion-duration-base) ease-(--motion-ease-out) hover:-translate-y-4 hover:shadow-lift has-[.card-link:focus-visible]:-translate-y-4",
         )}
       >

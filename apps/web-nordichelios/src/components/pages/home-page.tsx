@@ -178,7 +178,11 @@ export function HomePage({ locale }: { locale: Locale }) {
             {homeStories.map((story) => {
               const post = story.relatedPost ? postById(story.relatedPost) : undefined;
               return (
-                <li key={story.id} data-reveal="">
+                <li
+                  key={story.id}
+                  data-reveal=""
+                  className="row-span-2 grid grid-rows-subgrid gap-y-12"
+                >
                   <ReferenceCard
                     story={story}
                     locale={locale}
