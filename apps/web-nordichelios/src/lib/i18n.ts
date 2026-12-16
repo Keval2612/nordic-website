@@ -7,14 +7,14 @@ export const localeBasePath: Record<Locale, string> = {
   fi: "/fi/",
 };
 
-/** Step 1 UI strings. Finnish strings are pending native review [FI review]. */
+/** Prototype strip and home placeholder. Finnish strings are pending native review [FI review]. */
 export const strings: Record<Locale, { prototypeStrip: string; placeholder: string }> = {
   en: {
     prototypeStrip: "Prototype with demo content",
-    placeholder: "Nordic Helios prototype, step 1",
+    placeholder: "Nordic Helios prototype, home page arrives in step 5",
   },
   fi: {
     prototypeStrip: "Prototyyppi, esimerkkisisältöä",
-    placeholder: "Nordic Helios -prototyyppi, vaihe 1",
+    placeholder: "Nordic Helios -prototyyppi, etusivu tulee vaiheessa 5",
   },
 };

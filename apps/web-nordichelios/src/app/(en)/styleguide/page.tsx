@@ -390,7 +390,7 @@ function FocusDemo({
 
 export default function StyleGuidePage() {
   return (
-    <main className="flex-1">
+    <div>
       <header data-ground="paper" className="pt-64 pb-24">
         <div className="mx-auto max-w-page px-gutter">
           <h1>Style guide</h1>
@@ -569,6 +569,6 @@ export default function StyleGuidePage() {
       </section>
 
       <ComponentsSection />
-    </main>
+    </div>
   );
 }

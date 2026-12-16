@@ -128,3 +128,25 @@
     }
   }
 }
+
+/*
+ * Page frame (PRD 6.1). The sticky header is 56px on mobile and 64px from
+ * lg. scroll-padding-top keeps anchor targets and focused elements clear
+ * of it (WCAG 2.4.11). The open mobile drawer locks page scroll.
+ */
+@layer base {
+  :root {
+    --site-header-height: calc(var(--space-48) + var(--space-8));
+    scroll-padding-top: calc(var(--site-header-height) + var(--space-16));
+  }
+
+  @media (width >= 64rem) {
+    :root {
+      --site-header-height: var(--space-64);
+    }
+  }
+
+  :root:has(dialog[data-scroll-lock][open]) {
+    overflow: hidden;
+  }
+}

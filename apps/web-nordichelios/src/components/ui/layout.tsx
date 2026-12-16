@@ -27,8 +27,15 @@ export function isDarkGround(ground: Ground): boolean {
   return ground === "navy" || ground === "spruce";
 }
 
+/**
+ * Content is at most 1200px (layout.container) wide; the gutter sits
+ * outside it, so the box grows by two gutters before it stops.
+ */
+export const containerClass =
+  "mx-auto w-full max-w-[calc(var(--layout-container)+2*var(--layout-gutter))] px-gutter";
+
 export function Container({ className, ...rest }: ComponentPropsWithoutRef<"div">) {
-  return <div {...rest} className={cx("mx-auto w-full max-w-page px-gutter", className)} />;
+  return <div {...rest} className={cx(containerClass, className)} />;
 }
 
 type SectionProps = Omit<ComponentPropsWithoutRef<"section">, "children"> & {

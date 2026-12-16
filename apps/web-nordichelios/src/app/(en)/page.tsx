@@ -1,9 +1,13 @@
+import { Container, Section } from "@/components/ui";
 import { strings } from "@/lib/i18n";
 
+/* Placeholder until step 5. */
 export default function HomePage() {
   return (
-    <main className="flex flex-1 items-center justify-center px-gutter py-64">
-      <h1>{strings.en.placeholder}</h1>
-    </main>
+    <Section ground="paper">
+      <Container>
+        <h1>{strings.en.placeholder}</h1>
+      </Container>
+    </Section>
   );
 }
