@@ -94,9 +94,12 @@ function stepsFor(variant: "home" | "contact", intent: Values["intent"]): StepKe
 export function TeamBuilder({
   locale,
   variant = "home",
+  messageLabel,
 }: {
   locale: Locale;
   variant?: "home" | "contact";
+  /** Contact variant label, "How can we help? (optional)" (copy file 4.2). */
+  messageLabel?: string;
 }) {
   const t = teamBuilderStrings[locale];
   const uid = useId();
@@ -317,7 +320,11 @@ export function TeamBuilder({
         rows.push({ step: s, term: t.company, value: values.company || t.notGiven });
         rows.push({ step: s, term: t.phone, value: values.phone || t.notGiven });
         rows.push({ step: s, term: t.country, value: label(t.countries, values.country) });
-        rows.push({ step: s, term: t.message, value: values.message || t.notGiven });
+        rows.push({
+          step: s,
+          term: messageLabel ?? t.message,
+          value: values.message || t.notGiven,
+        });
       }
     }
     return rows;
@@ -333,7 +340,7 @@ export function TeamBuilder({
     company: t.company,
     phone: t.phone,
     country: t.country,
-    message: t.message,
+    message: messageLabel ?? t.message,
     privacy: t.privacyBefore + t.privacyLink,
   };
 
@@ -610,7 +617,7 @@ export function TeamBuilder({
             </div>
             <Textarea
               id={fieldId("message")}
-              label={t.message}
+              label={messageLabel ?? t.message}
               rows={5}
               hint={t.messageCount(values.message.length)}
               value={values.message}

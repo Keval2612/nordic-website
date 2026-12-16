@@ -1,7 +1,7 @@
-import { StubPage, stubMetadata } from "@/components/site/stub-page";
+import { LegalPage, legalMetadata } from "@/components/pages/legal-page";
 
-export const metadata = stubMetadata("cookies", "fi", "Cookie policy");
+export const metadata = legalMetadata("cookies", "fi");
 
 export default function Page() {
-  return <StubPage locale="fi" title="Cookie policy" titleLang="en" />;
+  return <LegalPage kind="cookies" locale="fi" />;
 }

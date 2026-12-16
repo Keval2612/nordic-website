@@ -1,7 +1,7 @@
-import { StubPage, stubMetadata } from "@/components/site/stub-page";
+import { LegalPage, legalMetadata } from "@/components/pages/legal-page";
 
-export const metadata = stubMetadata("privacy", "fi", "Privacy policy");
+export const metadata = legalMetadata("privacy", "fi");
 
 export default function Page() {
-  return <StubPage locale="fi" title="Privacy policy" titleLang="en" />;
+  return <LegalPage kind="privacy" locale="fi" />;
 }

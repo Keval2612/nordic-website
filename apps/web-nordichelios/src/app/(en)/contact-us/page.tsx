@@ -1,7 +1,7 @@
-import { StubPage, stubMetadata } from "@/components/site/stub-page";
+import { ContactPage, contactMetadata } from "@/components/pages/contact-page";
 
-export const metadata = stubMetadata("contact", "en", "Contact");
+export const metadata = contactMetadata("en");
 
 export default function Page() {
-  return <StubPage locale="en" title="Contact" />;
+  return <ContactPage locale="en" />;
 }

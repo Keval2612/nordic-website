@@ -62,6 +62,32 @@ export function alternateHref(pathname: string, target: Locale): string {
   return pages.home[target];
 }
 
+/**
+ * Prototype-only routes (PRD 5.1, Proposed): the 404 and 410 templates and
+ * the styleguide. They are not in `pages`, so the language switcher sends
+ * them to the home page.
+ */
+export const demoPages = {
+  notFound: { en: "/404-demo/", fi: "/fi/404-demo/" },
+  gone: { en: "/410-demo/", fi: "/fi/410-demo/" },
+} as const satisfies Record<string, Record<Locale, string>>;
+
+const styleguidePath = "/styleguide/";
+
+/** True when the pathname is a route this app serves (used by src/proxy.ts). */
+export function isKnownPath(pathname: string): boolean {
+  const path = normalise(pathname);
+  if (path === styleguidePath) return true;
+  for (const group of [pages, demoPages]) {
+    for (const entry of Object.values(group)) {
+      if (entry.en === path || entry.fi === path) return true;
+    }
+  }
+  return posts.some((p) =>
+    (["en", "fi"] as const).some((l) => `${pages.insights[l]}${p.slug[l]}/` === path),
+  );
+}
+
 /** True when the pathname is the given page (for aria-current). */
 export function isCurrent(pathname: string, href: string): boolean {
   return !href.includes("#") && normalise(pathname) === normalise(href);
