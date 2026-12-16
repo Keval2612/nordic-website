@@ -45,15 +45,15 @@ export const posts: PostMeta[] = [
     readingTime: { en: "X min read", fi: "Lukuaika X min" },
     takeaways: {
       en: [
-        "Treat privacy as a design input, not a legal check at the end.",
-        "Keep sensitive data where it already lives and bring the model to it where you can.",
-        "Collect less: every field you do not store is a risk you do not carry.",
-        "Make access rules for a remote team explicit, logged and reviewed [Verify: delivery practice].",
+        "Build privacy into the architecture from the start, instead of adding it when a regulator asks.",
+        "Give every AI use case a named owner, watch for bias and keep decisions traceable.",
+        "Keep sensitive data where it lives: federated learning and local processing reduce exposure.",
+        "Make remote-team access to sensitive data explicit, logged and reviewed [Verify: delivery practice].",
       ],
       fi: [
-        "Käsittele yksityisyyttä suunnittelun lähtötietona, ei lopun juridisena tarkistuksena.",
-        "Pidä arkaluonteinen data siellä, missä se jo on, ja vie malli datan luo aina kun voit.",
-        "Kerää vähemmän: jokainen tallentamatta jätetty kenttä on riski, jota et kanna.",
+        "Rakenna yksityisyys arkkitehtuuriin alusta asti, älä vasta viranomaisen kysyessä.",
+        "Anna jokaiselle tekoälyn käyttötapaukselle nimetty omistaja, seuraa vinoumia ja pidä päätökset jäljitettävinä.",
+        "Pidä arkaluonteinen data paikallaan: hajautettu oppiminen ja paikallinen käsittely vähentävät altistusta.",
         "Tee etätiimin pääsyoikeuksista selkeät, lokitetut ja tarkastetut [Verify: toimitustapa].",
       ],
     },
@@ -119,15 +119,15 @@ export const posts: PostMeta[] = [
     takeaways: {
       en: [
         "A model is only as reliable as the data it learns from.",
-        "Agree who owns each data source before you build pipelines on it.",
-        "Check completeness, consistency and timeliness of machine data automatically.",
-        "Fix quality at the source; cleaning downstream hides the problem.",
+        "Check accuracy, completeness, consistency, timeliness and uniqueness before training.",
+        "Agree who owns each machine data source [Verify: Nordic angle, not in the source].",
+        "Keep people in the loop: human review catches what automated checks miss.",
       ],
       fi: [
         "Malli on vain niin luotettava kuin data, josta se oppii.",
-        "Sovi jokaisen datalähteen omistaja ennen kuin rakennat sen varaan.",
-        "Tarkista konedatan kattavuus, johdonmukaisuus ja ajantasaisuus automaattisesti.",
-        "Korjaa laatu lähteellä: jälkikäteen siivoaminen piilottaa ongelman.",
+        "Tarkista tarkkuus, kattavuus, johdonmukaisuus, ajantasaisuus ja ainutkertaisuus ennen opettamista.",
+        "Sovi jokaisen konedatalähteen omistaja [Verify: pohjoismainen näkökulma, ei lähteessä].",
+        "Pidä ihmiset mukana: ihmisen tarkastus löytää sen, minkä automaatio ohittaa.",
       ],
     },
     source: {

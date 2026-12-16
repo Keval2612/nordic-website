@@ -1,4 +1,5 @@
 import type { Locale } from "./i18n";
+import { posts } from "./content/insights";
 
 /*
  * Page routes per language (PRD 5.1). English and Finnish slugs are
@@ -49,8 +50,14 @@ export function alternateHref(pathname: string, target: Locale): string {
   const key = pageKeyFor(pathname);
   if (key) return pages[key][target];
   const path = normalise(pathname);
-  if (path.startsWith(pages.insights.en) || path.startsWith(pages.insights.fi)) {
-    return pages.insights[target];
+  for (const locale of ["en", "fi"] as const) {
+    if (path.startsWith(pages.insights[locale])) {
+      // An article with a version in the target language maps to it.
+      const slug = path.slice(pages.insights[locale].length).replace(/\/$/, "");
+      const post = posts.find((p) => p.slug[locale] === slug);
+      if (post) return `${pages.insights[target]}${post.slug[target]}/`;
+      return pages.insights[target];
+    }
   }
   return pages.home[target];
 }
