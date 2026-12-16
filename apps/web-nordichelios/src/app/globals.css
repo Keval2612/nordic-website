@@ -1,11 +1,129 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
 
 /*
- * Step 1: no design yet. Brand tokens (PRD 4.3) arrive in a later step.
- * Only the two font families are wired so later steps can use
- * `font-display` (Montserrat) and `font-sans` (Inter).
+ * Base styles. Every value comes from a Tier 2 token (src/styles/tokens.css).
  */
-@theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+@layer base {
+  html {
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-body);
+  }
+
+  body {
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-line-height);
+    font-weight: var(--font-weight-regular);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-family-display);
+    font-weight: var(--font-weight-semibold);
+    text-wrap: balance;
+  }
+
+  /* H1: 34px mobile, 48px from md (PRD 4.4.1). */
+  h1 {
+    font-size: var(--type-display-mobile-size);
+    line-height: var(--type-display-line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+  @media (width >= 48rem) {
+    h1 {
+      font-size: var(--type-display-size);
+    }
+  }
+
+  h2 {
+    font-size: var(--type-h2-size);
+    line-height: var(--type-h2-line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  h3 {
+    font-size: var(--type-h3-size);
+    line-height: var(--type-h3-line-height);
+    letter-spacing: var(--tracking-snug);
+  }
+
+  /* Finnish allowance (PRD 4.4.3): hyphenate with lang="fi"; headings may
+     break a long compound word anywhere as a last resort. */
+  :lang(fi) {
+    hyphens: auto;
+  }
+  :lang(fi):is(h1, h2, h3, h4, .font-display) {
+    overflow-wrap: anywhere;
+  }
+
+  /* Links on light grounds are always underlined (PRD 4.3.2). */
+  a {
+    text-underline-offset: 0.15em;
+  }
+}
+
+/*
+ * Focus ring (PRD 4.3.3, P4). Two outlines, not box-shadow.
+ *   Inner: 2px in color.focus.inner, 2px gap from the element.
+ *   Outer: 3px Sun Amber on a ::after inset by -4px, outside the inner ring.
+ * color.focus.inner switches between Ink and Paper with the nearest surface
+ * (see "Surface context" in tokens.css).
+ *
+ * An element with a border sets --focus-ring-edge to its border width, so
+ * the amber ring still starts outside the inner ring.
+ * Form controls cannot hold a pseudo-element: wrap them in an element with
+ * the `focus-ring-wrap` class, which draws the amber ring for them.
+ *
+ * `[data-focus-preview]` shows the ring without focus. Style guide only.
+ */
+@layer base {
+  :focus-visible,
+  [data-focus-preview] {
+    outline: 2px solid var(--color-focus-inner);
+    outline-offset: 2px;
+  }
+
+  /* Zero specificity: an element that is already positioned keeps its
+     value, and any positioned element contains its ::after. */
+  :where(a, button, summary, [tabindex]):where(:focus-visible, [data-focus-preview]) {
+    position: relative;
+  }
+
+  :where(a, button, summary, [tabindex]):where(:focus-visible, [data-focus-preview])::after {
+    content: "";
+    position: absolute;
+    inset: calc(-4px - var(--focus-ring-edge, 0px));
+    outline: 3px solid var(--color-focus-outer);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  @media (forced-colors: active) {
+    :where(a, button, summary, [tabindex]):where(:focus-visible, [data-focus-preview])::after {
+      outline-color: CanvasText;
+    }
+  }
+}
+
+@utility focus-ring-wrap {
+  position: relative;
+  border-radius: var(--radius-control);
+
+  &:has(> :focus-visible)::after,
+  &:has(> [data-focus-preview])::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    outline: 3px solid var(--color-focus-outer);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  @media (forced-colors: active) {
+    &:has(> :focus-visible)::after {
+      outline-color: CanvasText;
+    }
+  }
 }

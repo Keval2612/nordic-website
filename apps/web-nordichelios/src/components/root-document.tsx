@@ -23,7 +23,7 @@ export const noindexMetadata: Metadata = {
 export function RootDocument({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (
     <html lang={locale} className={`${montserrat.variable} ${inter.variable} antialiased`}>
-      <body className="flex min-h-dvh flex-col font-sans">
+      <body className="flex min-h-dvh flex-col bg-surface-page font-sans text-body text-ink">
         <PrototypeStrip locale={locale} />
         {children}
       </body>

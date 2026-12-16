@@ -1,0 +1,364 @@
+/*
+ * Nordic Helios design tokens (PRD v0.3, sections 4.3 and 4.4).
+ *
+ * This file is the single source of every token value. The style guide
+ * (/styleguide/) reads it back and calculates contrast from these values.
+ *
+ * Naming: a DTCG token name becomes a CSS variable by joining with "-" and
+ * turning camelCase into kebab-case. `color.text.onDeep` is
+ * `--color-text-on-deep`.
+ *
+ * Tiers (architecture 11.2):
+ *   Tier 1  `--color-ref-*`             raw values. Never used by components.
+ *   Tier 2  `--color-*`, `--space-*` …  semantic tokens. Components use these.
+ *   Tier 3  `--panel-*`, `--strip-*`    component tokens (Proposed, v0.3).
+ *
+ * Only Tier 2 and Tier 3 tokens are mapped into Tailwind (@theme below).
+ * Tailwind's default palette, spacing, type, radius, font and breakpoint
+ * scales are removed, so a class that is not a token does not exist.
+ * Where a Tailwind alias has the same name as its Tier 2 variable (for
+ * example --color-link), the alias points at the same Tier 1 value, so no
+ * variable refers to itself.
+ */
+
+:root {
+  /* ------------------------------------------------------------------ */
+  /* Tier 1: reference colours (PRD 4.3.1)                              */
+  /* ------------------------------------------------------------------ */
+
+  /* Helios base (brand kit v0.1) */
+  --color-ref-navy-900: #00334c; /* Helios Navy */
+  --color-ref-red-600: #c8372a; /* Helios Red */
+  --color-ref-amber-400: #f5a623; /* Sun Amber */
+  --color-ref-ink-950: #0b1f2a; /* Ink */
+  --color-ref-slate-600: #5a6b74; /* Slate */
+  --color-ref-mist-50: #f4f7f8; /* Mist */
+  --color-ref-teal-700: #0e6e8c; /* Signal Teal */
+  --color-ref-white: #ffffff;
+
+  /* Proposed, darker and lighter Slate (research) */
+  --color-ref-slate-700: #3e4f58; /* small text */
+  --color-ref-slate-200: #a9bcc6; /* secondary text on dark grounds */
+
+  /* Proposed, Finnish touch (finnish-touch brief) */
+  --color-ref-nordic-paper: #faf8f4;
+  --color-ref-nordic-birch: #f3f1ea;
+  --color-ref-nordic-frost: #eaf1f5;
+  --color-ref-nordic-spruce: #16332e;
+  --color-ref-nordic-aurora: #3fb59b; /* decoration only */
+
+  /* ------------------------------------------------------------------ */
+  /* Tier 2: semantic colours (PRD 4.3.2)                               */
+  /* ------------------------------------------------------------------ */
+
+  /* Grounds and surfaces */
+  --color-bg-page: var(--color-ref-nordic-paper);
+  --color-bg-surface: var(--color-ref-white);
+  --color-bg-section-warm: var(--color-ref-nordic-birch);
+  --color-bg-section-cool: var(--color-ref-nordic-frost);
+  --color-bg-subtle: var(--color-ref-mist-50);
+  --color-bg-deep: var(--color-ref-navy-900);
+  --color-bg-band-accent: var(--color-ref-nordic-spruce); /* at most one band per page */
+
+  /* Text */
+  --color-text-primary: var(--color-ref-ink-950);
+  --color-text-heading-brand: var(--color-ref-navy-900);
+  --color-text-secondary: var(--color-ref-slate-600); /* 16px or larger */
+  --color-text-meta: var(--color-ref-slate-700); /* below 16px */
+  --color-text-on-deep: var(--color-ref-nordic-paper);
+  --color-text-secondary-on-deep: var(--color-ref-slate-200);
+  --color-text-highlight-on-deep: var(--color-ref-amber-400); /* once per page, dark only */
+
+  /* Links */
+  --color-link: var(--color-ref-teal-700); /* always underlined */
+  --color-link-on-deep: var(--color-ref-nordic-paper);
+
+  /* Actions. Helios Red is the only action colour (4.3.5 rule 1). */
+  --color-action-primary-bg: var(--color-ref-red-600);
+  --color-action-primary-fg: var(--color-ref-white);
+  --color-action-primary-border-on-deep: var(--color-ref-nordic-paper);
+  --color-action-secondary-border: var(--color-ref-navy-900);
+  --color-action-secondary-border-on-deep: var(--color-ref-nordic-paper);
+
+  /* Borders */
+  --color-border-input: var(--color-ref-slate-600);
+  --color-border-accent: var(--color-ref-nordic-spruce); /* Proposed, v0.3 */
+
+  /* Focus (P4). color.focus.inner is Ink on light and Paper on dark:
+     it is set per surface in "Surface context" below. */
+  --color-focus-inner: var(--color-ref-ink-950);
+  --color-focus-outer: var(--color-ref-amber-400);
+
+  /* Feedback, always with an icon and text */
+  --color-feedback-error: var(--color-ref-red-600);
+  --color-feedback-success: var(--color-ref-nordic-spruce);
+
+  /* Decoration only. Never text, never on light grounds. */
+  --color-decor-aurora: var(--color-ref-nordic-aurora);
+
+  /* ------------------------------------------------------------------ */
+  /* Tier 3: component tokens (PRD 4.3.2, Proposed, v0.3)               */
+  /* ------------------------------------------------------------------ */
+  --panel-form-bg: var(--color-bg-surface);
+  --panel-attribution-bg: var(--color-ref-nordic-frost);
+  --panel-takeaways-bg: var(--color-bg-surface);
+  --strip-prototype-bg: var(--color-ref-nordic-birch);
+
+  /* ------------------------------------------------------------------ */
+  /* Non-colour tokens (PRD 4.3.6)                                      */
+  /* Radius, weights, tracking and breakpoints are in @theme static.    */
+  /* ------------------------------------------------------------------ */
+
+  /* Spacing scale, brand kit UI tokens. rem so text zoom scales it. */
+  --space-4: 0.25rem; /*  4px */
+  --space-8: 0.5rem; /*  8px */
+  --space-12: 0.75rem; /* 12px */
+  --space-16: 1rem; /* 16px */
+  --space-24: 1.5rem; /* 24px */
+  --space-32: 2rem; /* 32px */
+  --space-48: 3rem; /* 48px */
+  --space-64: 4rem; /* 64px */
+  --space-96: 6rem; /* 96px */
+
+  /* Layout */
+  --layout-container: 75rem; /* 1200px */
+  --layout-gutter: max(5vw, 1rem); /* max(5vw, 16px) */
+
+  /* Controls. 44px also satisfies WCAG 2.5.8. */
+  --control-min-height: 2.75rem; /* 44px */
+
+  /* Icons: 1.75px stroke, rounded caps */
+  --icon-stroke: 1.75px;
+
+  /* Navigation (Proposed, v0.3) */
+  --nav-gap: var(--space-24);
+  --nav-item-padding-x: var(--space-8);
+
+  /* Motion: motion.duration.enter is [Verify] in PRD 4.3.6, so no value
+     is set here. Every motion token must resolve to 0 under
+     prefers-reduced-motion: reduce when it is added. */
+
+  /* ------------------------------------------------------------------ */
+  /* Typography (PRD 4.4.1)                                             */
+  /* ------------------------------------------------------------------ */
+
+  /* Families. The source variables come from next/font (src/lib/fonts.ts). */
+  --font-family-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-family-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale: size / line height. Sizes in rem (16px base). */
+  --type-display-size: 3rem; /* H1 desktop, 48px */
+  --type-display-mobile-size: 2.125rem; /* H1 mobile, 34px */
+  --type-display-line-height: 1.05;
+  --type-h2-size: 1.875rem; /* 30px */
+  --type-h2-line-height: 1.1;
+  --type-h3-size: 1.25rem; /* 20px */
+  --type-h3-line-height: 1.2;
+  --type-body-size: 1.0625rem; /* 17px */
+  --type-body-line-height: 1.6;
+  --type-body-measure: 70ch; /* max 70 characters */
+  --type-ui-size: 0.875rem; /* 14px, labels and UI */
+  --type-ui-line-height: 1.4;
+  --type-button-size: 1rem; /* 16px */
+  --type-button-line-height: 1.4;
+  --type-proof-size: 2.5rem; /* 40px */
+  --type-proof-line-height: 1;
+}
+
+/* -------------------------------------------------------------------- */
+/* Surface context (PRD 4.3.3 and 4.3.4)                                */
+/*                                                                      */
+/* The focus ring and the red button border follow the NEAREST surface  */
+/* behind the control, not the section ground. Sections carry           */
+/* data-ground (4.3.5 rule 6). A panel or card that changes the surface */
+/* carries data-surface="light" or "dark" instead (panels never carry   */
+/* data-ground). The nearest ancestor wins through inheritance.         */
+/* -------------------------------------------------------------------- */
+
+:root,
+[data-ground="paper"],
+[data-ground="birch"],
+[data-ground="frost"],
+[data-surface="light"] {
+  /* Ink inner ring on light surfaces. Never Paper on light (1.06:1). */
+  --color-focus-inner: var(--color-ref-ink-950);
+  /* No border needed: Red on Paper is 4.90:1, on White 5.20:1. */
+  --action-primary-edge: transparent;
+}
+
+[data-ground="navy"],
+[data-ground="spruce"],
+[data-surface="dark"] {
+  /* Paper inner ring: 12.54:1 on Navy, 12.79:1 on Spruce. */
+  --color-focus-inner: var(--color-ref-nordic-paper);
+  /* P5: 1px Paper border on the red button over Navy or Spruce. */
+  --action-primary-edge: var(--color-action-primary-border-on-deep);
+}
+
+/* -------------------------------------------------------------------- */
+/* Tailwind v4 mapping                                                  */
+/* -------------------------------------------------------------------- */
+
+@theme static {
+  /* Remove Tailwind's defaults so only tokens produce classes. */
+  --color-*: initial;
+  --spacing-*: initial;
+  --spacing: initial;
+  --radius-*: initial;
+  --text-*: initial;
+  --font-*: initial;
+  --font-weight-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
+  --container-*: initial;
+  --breakpoint-*: initial;
+
+  /* Tokens whose names already fit Tailwind are defined here once.
+     `static` keeps each on :root even before a class uses it. */
+
+  /* Radius, brand kit UI tokens: rounded-tag, rounded-control, rounded-panel */
+  --radius-tag: 4px;
+  --radius-control: 8px;
+  --radius-panel: 16px;
+
+  /* Weights: font-regular, font-medium, font-semibold.
+     Montserrat only at 500 to 600 (P6). */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Tracking: tracking-tight, tracking-snug, tracking-normal */
+  --tracking-tight: -0.02em; /* H1, H2, proof figures */
+  --tracking-snug: -0.01em; /* H3 */
+  --tracking-normal: 0em; /* body and UI */
+
+  /* Breakpoints (architecture 11.1) */
+  --breakpoint-sm: 40rem; /*  640px */
+  --breakpoint-md: 48rem; /*  768px */
+  --breakpoint-lg: 64rem; /* 1024px */
+  --breakpoint-xl: 80rem; /* 1280px */
+  --breakpoint-2xl: 96rem; /* 1536px */
+}
+
+/*
+ * `inline` makes each utility use the token variable directly, so the
+ * context tokens (focus ring, red button edge) resolve at the element and
+ * not at :root.
+ */
+@theme inline {
+  /* Grounds and surfaces: bg-surface-page, bg-surface-deep … */
+  --color-surface-page: var(--color-bg-page);
+  --color-surface: var(--color-bg-surface);
+  --color-surface-warm: var(--color-bg-section-warm);
+  --color-surface-cool: var(--color-bg-section-cool);
+  --color-surface-subtle: var(--color-bg-subtle);
+  --color-surface-deep: var(--color-bg-deep);
+  --color-surface-band-accent: var(--color-bg-band-accent);
+
+  /* Text: text-ink, text-ink-meta, text-ink-on-deep … */
+  --color-ink: var(--color-text-primary);
+  --color-ink-brand: var(--color-text-heading-brand);
+  --color-ink-secondary: var(--color-text-secondary);
+  --color-ink-meta: var(--color-text-meta);
+  --color-ink-on-deep: var(--color-text-on-deep);
+  --color-ink-secondary-on-deep: var(--color-text-secondary-on-deep);
+  --color-ink-highlight-on-deep: var(--color-text-highlight-on-deep);
+
+  /* Links: text-link, text-link-on-deep */
+  --color-link: var(--color-ref-teal-700); /* = color.link */
+  --color-link-on-deep: var(--color-ref-nordic-paper); /* = color.link.onDeep */
+
+  /* Actions: bg-action-primary, text-action-primary-fg,
+     border-action-primary-edge (context, P5), border-action-secondary … */
+  --color-action-primary: var(--color-action-primary-bg);
+  --color-action-primary-fg: var(--color-ref-white); /* = color.action.primary.fg */
+  --color-action-primary-edge: var(--action-primary-edge);
+  --color-action-secondary: var(--color-action-secondary-border);
+  --color-action-secondary-on-deep: var(--color-action-secondary-border-on-deep);
+
+  /* Borders: border-input, border-rule-accent */
+  --color-input: var(--color-border-input);
+  --color-rule-accent: var(--color-border-accent);
+
+  /* Feedback: text-error, text-success */
+  --color-error: var(--color-feedback-error);
+  --color-success: var(--color-feedback-success);
+
+  /* Decoration only: border-decor-aurora */
+  --color-decor-aurora: var(--color-ref-nordic-aurora); /* = color.decor.aurora */
+
+  /* Tier 3: bg-panel-form, bg-panel-attribution, bg-panel-takeaways,
+     bg-strip-prototype */
+  --color-panel-form: var(--panel-form-bg);
+  --color-panel-attribution: var(--panel-attribution-bg);
+  --color-panel-takeaways: var(--panel-takeaways-bg);
+  --color-strip-prototype: var(--strip-prototype-bg);
+
+  /* Spacing. Class numbers equal token names: p-24 is space.24 (24px),
+     not Tailwind's default 96px. Off-scale values have no class. */
+  --spacing-0: 0px;
+  --spacing-4: var(--space-4);
+  --spacing-8: var(--space-8);
+  --spacing-12: var(--space-12);
+  --spacing-16: var(--space-16);
+  --spacing-24: var(--space-24);
+  --spacing-32: var(--space-32);
+  --spacing-48: var(--space-48);
+  --spacing-64: var(--space-64);
+  --spacing-96: var(--space-96);
+  --spacing-gutter: var(--layout-gutter); /* px-gutter */
+  --spacing-control: var(--control-min-height); /* min-h-control */
+  --spacing-nav-gap: var(--nav-gap); /* gap-nav-gap */
+  --spacing-nav-item-x: var(--nav-item-padding-x); /* px-nav-item-x */
+
+  /* Containers: max-w-page, max-w-measure */
+  --container-page: var(--layout-container);
+  --container-measure: var(--type-body-measure);
+
+  /* Families: font-display (Montserrat), font-sans (Inter) */
+  --font-sans: var(--font-family-body);
+  --font-display: var(--font-family-display);
+
+  /* Type scale. Each class sets size, line height, tracking and weight:
+     text-display, text-display-mobile, text-h2, text-h3, text-body,
+     text-ui, text-button, text-proof. */
+  --text-display: var(--type-display-size);
+  --text-display--line-height: var(--type-display-line-height);
+  --text-display--letter-spacing: var(--tracking-tight);
+  --text-display--font-weight: var(--font-weight-semibold);
+
+  --text-display-mobile: var(--type-display-mobile-size);
+  --text-display-mobile--line-height: var(--type-display-line-height);
+  --text-display-mobile--letter-spacing: var(--tracking-tight);
+  --text-display-mobile--font-weight: var(--font-weight-semibold);
+
+  --text-h2: var(--type-h2-size);
+  --text-h2--line-height: var(--type-h2-line-height);
+  --text-h2--letter-spacing: var(--tracking-tight);
+  --text-h2--font-weight: var(--font-weight-semibold);
+
+  --text-h3: var(--type-h3-size);
+  --text-h3--line-height: var(--type-h3-line-height);
+  --text-h3--letter-spacing: var(--tracking-snug);
+  --text-h3--font-weight: var(--font-weight-semibold);
+
+  --text-body: var(--type-body-size);
+  --text-body--line-height: var(--type-body-line-height);
+  --text-body--letter-spacing: var(--tracking-normal);
+  --text-body--font-weight: var(--font-weight-regular);
+
+  --text-ui: var(--type-ui-size);
+  --text-ui--line-height: var(--type-ui-line-height);
+  --text-ui--letter-spacing: var(--tracking-normal);
+  --text-ui--font-weight: var(--font-weight-semibold);
+
+  --text-button: var(--type-button-size);
+  --text-button--line-height: var(--type-button-line-height);
+  --text-button--letter-spacing: var(--tracking-normal);
+  --text-button--font-weight: var(--font-weight-semibold);
+
+  --text-proof: var(--type-proof-size);
+  --text-proof--line-height: var(--type-proof-line-height);
+  --text-proof--letter-spacing: var(--tracking-tight);
+  --text-proof--font-weight: var(--font-weight-semibold);
+}
