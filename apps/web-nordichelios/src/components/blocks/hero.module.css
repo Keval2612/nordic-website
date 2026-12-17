@@ -1,0 +1,16 @@
+@media (prefers-reduced-motion: no-preference) {
+  .sun {
+    animation: rise calc(2 * var(--motion-duration-slow)) var(--motion-ease-out) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

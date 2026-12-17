@@ -1,23 +1,9 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { Button, containerClass } from "@/components/ui";
 import { cx } from "@/components/ui/cx";
+import styles from "./hero.module.css";
 
-/*
- * Hero (PRD 6.2.1, wireframe 7.2), a brand-owned signature section.
- *
- * - Navy band. The header sits over it, transparent (Proposed, see
- *   site-header.tsx), so the band starts under the header.
- * - The sun as light (PRD 4.6.2; inspiration board move 3; Valtech orb):
- *   a soft red-to-amber CSS glow that rises once on load (Proposed
- *   motion). CSS only, so the H1 (the LCP element) never waits for it.
- * - Aurora light lines (Proposed; Nitor glow-line hero): three thin SVG
- *   strokes drawn once on load. Decoration only, Aurora on Navy only.
- * - No photo. PRD 6.2.1 allows an optional team photo; none exists yet
- *   [Verify: photography], so the right side stays light, not stock.
- * - One promise (H1), one red button, one outline button.
- * Under reduced motion every animation has zero duration.
- */
-
+/** Helios daylight treatment used in the reference covers. */
 export function SunGlow({ className }: { className?: string }) {
   return (
     <div
@@ -34,49 +20,81 @@ export function SunGlow({ className }: { className?: string }) {
   );
 }
 
-export function AuroraLines({ className }: { className?: string }) {
+function MidnightSun() {
+  const id = useId();
+  const sky = `${id}-sky`;
+  const sunlight = `${id}-sunlight`;
+  const engraving = `${id}-engraving`;
+  const water = `${id}-water`;
+
   return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      viewBox="0 0 1200 600"
-      preserveAspectRatio="none"
-      fill="none"
-      className={cx("hero-lines pointer-events-none absolute inset-0 size-full", className)}
-    >
-      {[
-        "M-20 470 C 260 400, 520 520, 820 420 S 1180 300, 1240 330",
-        "M-20 520 C 300 470, 560 560, 860 470 S 1160 380, 1240 400",
-        "M-20 560 C 340 530, 600 590, 900 520 S 1160 450, 1240 470",
-      ].map((d, i) => (
-        <path
-          key={d}
-          d={d}
-          pathLength={1}
-          stroke="var(--color-decor-aurora)"
-          strokeOpacity={0.7 - i * 0.2}
-          strokeWidth={1.5}
-          vectorEffect="non-scaling-stroke"
-        />
-      ))}
-    </svg>
+    <div className="aspect-[3/2] overflow-hidden rounded-panel bg-surface-cool sm:aspect-[4/3] lg:self-center">
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 640 480"
+        preserveAspectRatio="xMidYMid slice"
+        className="block size-full"
+      >
+        <defs>
+          <linearGradient id={sky} x2="0" y2="1">
+            <stop stopColor="var(--color-bg-section-cool)" />
+            <stop offset=".72" stopColor="var(--color-bg-page)" />
+            <stop offset="1" stopColor="var(--color-bg-section-warm)" />
+          </linearGradient>
+          <linearGradient id={sunlight} x1=".2" y1="0" x2=".75" y2="1">
+            <stop stopColor="var(--color-decor-sun-halo)" />
+            <stop
+              offset=".5"
+              stopColor="color-mix(in srgb, var(--color-decor-sun-halo) 58%, var(--color-decor-sun-core))"
+            />
+            <stop offset="1" stopColor="var(--color-decor-sun-core)" />
+          </linearGradient>
+          <pattern id={engraving} width="6" height="5" patternUnits="userSpaceOnUse">
+            <path d="M0 .5h6" stroke="var(--color-bg-page)" strokeOpacity=".2" />
+          </pattern>
+          <linearGradient id={water} x2="0" y2="1">
+            <stop stopColor="var(--color-bg-section-cool)" />
+            <stop
+              offset="1"
+              stopColor="color-mix(in srgb, var(--color-bg-section-cool), var(--color-text-secondary) 24%)"
+            />
+          </linearGradient>
+        </defs>
+
+        <path d="M0 0h640v480H0z" fill={`url(#${sky})`} />
+        <g className={styles.sun}>
+          <circle cx="334" cy="217" r="145" fill={`url(#${sunlight})`} />
+          <circle cx="334" cy="217" r="145" fill={`url(#${engraving})`} />
+        </g>
+        <path d="M0 308h640v172H0z" fill={`url(#${water})`} />
+        <g fill="none" stroke="var(--color-text-secondary)">
+          <path d="M0 308h640" strokeOpacity=".45" />
+          <path d="M0 323h640M0 345h640M0 377h640M0 422h640" strokeOpacity=".22" />
+        </g>
+        <g fill="none" stroke="var(--color-decor-sun-core)" strokeLinecap="round">
+          <path d="M219 318h232" strokeOpacity=".33" />
+          <path d="M246 336h178" strokeOpacity=".24" />
+          <path d="M272 362h122" strokeOpacity=".16" />
+          <path d="M299 399h68" strokeOpacity=".13" />
+        </g>
+      </svg>
+    </div>
   );
 }
 
 type HeroProps = {
-  eyebrow?: ReactNode;
   title: ReactNode;
   lead: ReactNode;
   primary: { label: string; href: string };
   secondary?: { label: string; href: string };
-  /** Content under the hero text on the same Navy band, for example the proof strip. */
+  /** Content in the Navy band below the hero, for example the proof strip. */
   children?: ReactNode;
-  /** Sets the band under a transparent header (home only). */
+  /** Extends the hero surface behind the floating header (home only). */
   underHeader?: boolean;
 };
 
 export function Hero({
-  eyebrow,
   title,
   lead,
   primary,
@@ -86,34 +104,42 @@ export function Hero({
 }: HeroProps) {
   return (
     <section
-      data-ground="navy"
+      data-ground="paper"
       className={cx(
-        "relative isolate overflow-hidden bg-surface-deep text-ink-on-deep",
+        "relative bg-surface-page text-ink",
         underHeader
-          ? "-mt-(--site-header-height) pt-[calc(var(--site-header-height)+var(--space-64))] lg:pt-[calc(var(--site-header-height)+var(--space-96))]"
-          : "pt-64 lg:pt-96",
+          ? "-mt-(--site-header-height) pt-[calc(var(--site-header-height)+var(--space-32))] lg:pt-[calc(var(--site-header-height)+var(--space-64))]"
+          : "pt-32 lg:pt-64",
       )}
     >
-      <SunGlow className="hero-sun top-[45%] -right-[45%] -z-10 w-[130vw] sm:top-[10%] sm:-right-[20%] sm:w-[85vw] lg:-top-[10%] lg:-right-[8%] lg:w-[60vw] lg:max-w-[calc(var(--space-96)*9)]" />
-      <AuroraLines className="-z-10" />
       <div className={containerClass}>
-        <div className="max-w-[calc(var(--space-96)*7)] pb-64 lg:pb-96">
-          {eyebrow && <p className="mb-16 text-ui text-ink-secondary-on-deep">{eyebrow}</p>}
-          <h1 className="text-ink-on-deep">{title}</h1>
-          <p className="mt-24 max-w-measure text-body text-ink-secondary-on-deep">{lead}</p>
-          <div className="mt-32 flex flex-col gap-12 min-[30rem]:flex-row min-[30rem]:flex-wrap">
-            <Button href={primary.href} tone="dark" arrow>
-              {primary.label}
-            </Button>
-            {secondary && (
-              <Button href={secondary.href} tone="dark" variant="secondary">
-                {secondary.label}
+        <div className="grid gap-32 pb-48 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-48 lg:pb-64">
+          <div className="min-w-0 self-center">
+            <h1 className="max-w-[21ch] text-[clamp(2rem,4.3vw,3.75rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-ink-brand">
+              {title}
+            </h1>
+            <p className="mt-16 max-w-[58ch] text-body text-pretty text-ink-secondary lg:mt-24">
+              {lead}
+            </p>
+            <div className="mt-24 flex flex-wrap gap-12 lg:mt-32">
+              <Button href={primary.href} arrow>
+                {primary.label}
               </Button>
-            )}
+              {secondary && (
+                <Button href={secondary.href} variant="secondary">
+                  {secondary.label}
+                </Button>
+              )}
+            </div>
           </div>
+          <MidnightSun />
         </div>
-        {children}
       </div>
+      {children && (
+        <div data-ground="navy" className="bg-surface-deep text-ink-on-deep">
+          <div className={containerClass}>{children}</div>
+        </div>
+      )}
     </section>
   );
 }

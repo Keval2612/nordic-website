@@ -3,8 +3,7 @@ import { cx } from "@/components/ui/cx";
 
 /*
  * Proof strip (PRD 6.2.2, shared OutcomeMetrics block), on Navy under the
- * hero. 4 columns from lg, 2 from sm, 1 below sm with figure and label
- * side by side.
+ * hero. Two columns on compact displays, four on wide displays.
  *
  * Count-up (Proposed, Futurice four linked outcome metrics; departs from
  * PRD 6.2.3 "no count-up"): an item with a numeric `countTo` counts up
@@ -39,9 +38,9 @@ export function ProofStrip({
   lang?: string;
 }) {
   return (
-    <div lang={lang} className="border-t border-ink-secondary-on-deep/30 py-48">
+    <div lang={lang} className="border-t border-ink-secondary-on-deep/30">
       <h2 className="sr-only">{title}</h2>
-      <ul className="grid gap-24 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 lg:grid-cols-4">
         {items.map((item) => {
           const figure =
             item.countTo !== undefined ? (
@@ -58,18 +57,17 @@ export function ProofStrip({
           return (
             <li
               key={item.label}
-              data-reveal=""
-              className="flex items-baseline gap-12 sm:flex-col sm:items-start sm:gap-4"
+              className="grid min-w-0 content-start gap-4 border-ink-secondary-on-deep/30 py-16 max-lg:odd:pr-16 max-lg:even:border-l max-lg:even:pl-16 max-lg:nth-[n+3]:border-t lg:py-24 lg:not-first:border-l lg:not-first:pl-24 lg:not-last:pr-24"
             >
               <span
                 className={cx(
-                  "shrink-0 font-display text-proof tabular-nums",
+                  "leading-tight font-display text-[clamp(1.375rem,2.7vw,2.25rem)] font-semibold break-words tabular-nums",
                   item.highlight ? "text-ink-highlight-on-deep" : "text-ink-on-deep",
                 )}
               >
                 {figure}
               </span>
-              <span className="text-body text-ink-secondary-on-deep">
+              <span className="text-ui font-regular text-ink-secondary-on-deep">
                 {item.label}
                 {item.link && (
                   <>

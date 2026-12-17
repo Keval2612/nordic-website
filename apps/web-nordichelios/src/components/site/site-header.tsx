@@ -2,35 +2,23 @@
 
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type FocusEvent } from "react";
 import { Button, containerClass } from "@/components/ui";
 import { cx } from "@/components/ui/cx";
-import { english, frameCopy, type Intent, type NavItem } from "@/lib/copy";
+import { ChevronDownIcon } from "@/components/ui/icons";
+import { english, frameCopy, languageCopy, type Intent, type NavItem } from "@/lib/copy";
 import type { Locale } from "@/lib/i18n";
 import { anchors, isCurrent, pages } from "@/lib/routes";
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
 
-/*
- * Site header (PRD 6.1, wireframe 7.1), with step 5 patterns:
- *
- * - "How can we help?" panel (Proposed; Reaktor, L&T Technology Services,
- *   inspiration board move 6): the CTA opens an inline panel with topic
- *   chips that start the team-builder at the right step. Departs from
- *   PRD 6.1 (CTA is a plain link).
- * - Transparent over the home hero, solid Paper with a soft shadow after
- *   scrolling (Proposed; departs from PRD 6.1 "not transparent over the
- *   hero").
- * - Hides when scrolling down and returns when scrolling up (Proposed;
- *   Systematic; departs from PRD 6.1 "no hide-on-scroll"). It never hides
- *   near the top, while focus is inside it, or while the panel or drawer is
- *   open. Under reduced motion it hides and returns without animation.
- *
- * Desktop (>= xl): logo, six nav items, EN | FI, CTA. Mobile (< xl): logo
- * and a Menu button that opens a native modal <dialog> drawer: the page
- * behind is inert, Esc closes it and focus returns to the Menu button.
- * Nav labels sit 24px apart (space.8 gap plus nav.itemPaddingX each side).
- */
+const navLink =
+  "inline-flex min-h-control items-center rounded-full font-semibold text-ink transition-colors duration-(--motion-duration-fast) ease-(--motion-ease-out) hover:bg-surface-subtle";
+const disclosureSurface =
+  "absolute top-full right-0 z-10 mt-8 rounded-control border border-input/30 bg-surface p-8 text-ink shadow-lift transition-[opacity,translate] duration-(--motion-duration-fast) ease-(--motion-ease-out) motion-reduce:translate-y-0";
+const disclosureClosed = "invisible -translate-y-4 opacity-0";
+const disclosureIcon =
+  "size-16 shrink-0 transition-transform duration-(--motion-duration-fast) motion-safe:group-aria-expanded:rotate-180";
 
 /** Team-builder intent request, picked up by the team-builder. */
 export const INTENT_EVENT = "nh:intent";
@@ -60,7 +48,7 @@ function HelpChips({
   locale,
   onPick,
   firstRef,
-  className,
+  className = "flex flex-wrap gap-8",
 }: {
   locale: Locale;
   onPick: () => void;
@@ -69,7 +57,7 @@ function HelpChips({
 }) {
   const copy = frameCopy[locale];
   return (
-    <ul className={cx("flex flex-wrap gap-8", className)}>
+    <ul className={className}>
       {copy.helpChips.map((chip, i) => (
         <li key={chip.label} className="max-w-full">
           <NextLink
@@ -81,9 +69,9 @@ function HelpChips({
               }
               onPick();
             }}
-            className="inline-flex min-h-control max-w-full items-center rounded-control border border-action-secondary px-16 text-ui wrap-break-word text-ink-brand transition-colors duration-(--motion-duration-fast) ease-(--motion-ease-out) hover:bg-surface-deep hover:text-ink-on-deep"
+            className="inline-flex min-h-control w-full items-center rounded-control px-8 py-8 text-ui text-ink-brand transition-colors duration-(--motion-duration-fast) ease-(--motion-ease-out) hover:bg-surface-cool"
           >
-            {chip.label}
+            <span className="min-w-0 wrap-anywhere">{chip.label}</span>
           </NextLink>
         </li>
       ))}
@@ -94,65 +82,34 @@ function HelpChips({
 export function SiteHeader({ locale }: { locale: Locale }) {
   const copy = frameCopy[locale];
   const pathname = usePathname() ?? "/";
-  const isHome = pathname === pages.home[locale] || pathname === pages.home[locale].slice(0, -1);
   const drawerId = useId();
   const panelId = useId();
   const panelTitleId = useId();
-  const headerRef = useRef<HTMLElement>(null);
+  const languageId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
   const firstChipRef = useRef<HTMLAnchorElement>(null);
   const ctaRef = useRef<HTMLButtonElement>(null);
+  const languageRef = useRef<HTMLButtonElement>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [panelOpen, setPanelOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
+  const [disclosure, setDisclosure] = useState<"language" | "team" | null>(null);
+  const languageOpen = disclosure === "language";
+  const teamOpen = disclosure === "team";
 
-  const overHero = isHome && !scrolled && !panelOpen;
-  const tone = overHero ? "dark" : "light";
-
-  /* Scroll: solid after leaving the top, hide on scroll down. */
   useEffect(() => {
-    let lastY = window.scrollY;
-    let frame = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const y = window.scrollY;
-        const header = headerRef.current;
-        const height = header?.offsetHeight ?? 64;
-        setScrolled(y > 8);
-        const focusInside = header?.contains(document.activeElement) ?? false;
-        if (y < height * 2 || y < lastY - 4 || focusInside) setHidden(false);
-        else if (y > lastY + 4) setHidden(true);
-        lastY = y;
-      });
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
+    if (!disclosure) return;
+    const trigger = disclosure === "team" ? ctaRef.current : languageRef.current;
+    if (disclosure === "team") firstChipRef.current?.focus({ preventScroll: true });
 
-  const isHidden = hidden && !panelOpen && !drawerOpen;
-
-  const closePanel = useCallback((returnFocus: boolean) => {
-    setPanelOpen(false);
-    if (returnFocus) ctaRef.current?.focus();
-  }, []);
-
-  /* Panel: focus the first chip; Esc closes and returns focus; a click
-     outside closes. */
-  useEffect(() => {
-    if (!panelOpen) return;
-    firstChipRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closePanel(true);
+      if (e.key === "Escape" && !e.defaultPrevented) {
+        e.preventDefault();
+        trigger?.focus({ preventScroll: true });
+        setDisclosure(null);
+      }
     };
     const onPointer = (e: PointerEvent) => {
-      if (!headerRef.current?.contains(e.target as Node)) closePanel(false);
+      if (!trigger?.parentElement?.contains(e.target as Node)) setDisclosure(null);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onPointer);
@@ -160,14 +117,16 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointer);
     };
-  }, [panelOpen, closePanel]);
+  }, [disclosure]);
 
-  /* Close the panel on navigation (state reset during render, not in an
-     effect). */
   const [panelPath, setPanelPath] = useState(pathname);
   if (panelPath !== pathname) {
     setPanelPath(pathname);
-    setPanelOpen(false);
+    setDisclosure(null);
+  }
+
+  function closeOnBlur(e: FocusEvent<HTMLDivElement>) {
+    if (!e.currentTarget.contains(e.relatedTarget)) setDisclosure(null);
   }
 
   function openDrawer() {
@@ -186,137 +145,145 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     const query = window.matchMedia("(width >= 80rem)");
     const onChange = () => {
       if (query.matches) dialogRef.current?.close();
+      else setDisclosure(null);
     };
     query.addEventListener("change", onChange);
     return () => query.removeEventListener("change", onChange);
   }, []);
 
-  const navLinkClass = cx(
-    "inline-flex min-h-control items-center rounded-control px-nav-item-x text-ui decoration-2 underline-offset-[0.35em] hover:underline aria-[current=page]:underline",
-    tone === "dark"
-      ? "text-ink-on-deep decoration-(--color-text-on-deep)"
-      : "text-ink decoration-(--color-text-heading-brand)",
-  );
-
   function navList(items: NavItem[], drawer: boolean) {
     return (
-      <ul className={drawer ? "grid" : "flex items-center gap-x-8"}>
-        {items.map((item, i) => (
-          <li key={item.href}>
-            <NextLink
-              ref={drawer && i === 0 ? firstLinkRef : undefined}
-              href={item.href}
-              aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
-              onClick={drawer ? closeDrawer : undefined}
-              className={
-                drawer
-                  ? "inline-flex min-h-control w-full items-center rounded-control px-nav-item-x text-button text-ink decoration-(--color-text-heading-brand) decoration-2 underline-offset-[0.35em] hover:underline aria-[current=page]:underline"
-                  : navLinkClass
-              }
-            >
-              {item.label}
-            </NextLink>
-          </li>
-        ))}
+      <ul className={drawer ? "grid gap-4" : "flex items-center gap-4"}>
+        {items.map((item, i) => {
+          const current = isCurrent(pathname, item.href)
+            ? "page"
+            : item.href === pages.insights[locale] && pathname.startsWith(item.href)
+              ? "location"
+              : undefined;
+          return (
+            <li key={item.href}>
+              <NextLink
+                ref={drawer && i === 0 ? firstLinkRef : undefined}
+                href={item.href}
+                aria-current={current}
+                onClick={drawer ? closeDrawer : undefined}
+                className={cx(
+                  navLink,
+                  drawer ? "w-full px-8 text-button" : "whitespace-nowrap",
+                  !drawer && (locale === "fi" ? "px-[5px] text-[0.8125rem]" : "px-8 text-ui"),
+                  current && "bg-surface-cool text-ink-brand hover:bg-surface-cool",
+                )}
+              >
+                {item.label}
+              </NextLink>
+            </li>
+          );
+        })}
       </ul>
     );
   }
 
   return (
-    <header
-      ref={headerRef}
-      data-ground={tone === "dark" ? "navy" : "paper"}
-      onBlur={(e) => {
-        // Close the panel when focus leaves the header.
-        if (panelOpen && !e.currentTarget.contains(e.relatedTarget as Node | null)) {
-          setPanelOpen(false);
-        }
-      }}
-      className={cx(
-        "sticky top-0 z-20 border-b transition-[background-color,border-color,box-shadow,translate] duration-(--motion-duration-base) ease-(--motion-ease-out)",
-        overHero
-          ? "border-transparent bg-transparent text-ink-on-deep"
-          : "border-input bg-surface-page text-ink",
-        scrolled && !overHero && "shadow-lift",
-        isHidden && "-translate-y-full",
-      )}
-    >
-      <div
-        className={cx(
-          containerClass,
-          "flex h-(--site-header-height) items-center justify-between gap-16",
-        )}
-      >
-        <Logo locale={locale} tone={tone} />
+    <header data-ground="paper" className="sticky top-0 z-20">
+      <div className={cx(containerClass, "flex h-(--site-header-height) items-center")}>
+        <div className="flex h-[calc(var(--site-header-height)-var(--space-8))] w-full items-center justify-between gap-8 rounded-panel border border-input/25 bg-surface-page px-8 shadow-[0_4px_16px_color-mix(in_srgb,var(--color-text-primary)_9%,transparent)] xl:grid xl:h-64 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-12 xl:px-12">
+          <Logo locale={locale} />
 
-        {/* Desktop */}
-        <div className="hidden items-center gap-16 xl:flex">
-          <nav aria-label={copy.navLabel}>{navList(copy.nav, false)}</nav>
-          <LanguageSwitcher locale={locale} tone={tone} />
+          <nav aria-label={copy.navLabel} className="hidden justify-self-center xl:block">
+            {navList(copy.nav, false)}
+          </nav>
+
+          <div className="hidden items-center gap-8 xl:flex">
+            <div className="relative" onBlur={closeOnBlur}>
+              <button
+                ref={languageRef}
+                type="button"
+                aria-expanded={languageOpen}
+                aria-controls={languageId}
+                onClick={() => setDisclosure(languageOpen ? null : "language")}
+                className={cx(
+                  navLink,
+                  "group cursor-pointer gap-4 px-8 text-ui whitespace-nowrap aria-expanded:bg-surface-cool",
+                )}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                  className="size-16 shrink-0"
+                  style={{ strokeWidth: "var(--icon-stroke)" }}
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <ellipse cx="12" cy="12" rx="4" ry="9" />
+                  <path d="M3 12h18" />
+                </svg>
+                {languageCopy[locale].name}
+                <span className="sr-only">
+                  {locale === "fi" ? ", vaihda kieltä" : ", change language"}
+                </span>
+                <ChevronDownIcon className={disclosureIcon} />
+              </button>
+              <div
+                id={languageId}
+                inert={!languageOpen}
+                className={cx(
+                  disclosureSurface,
+                  "min-w-[10rem]",
+                  !languageOpen && disclosureClosed,
+                )}
+              >
+                <LanguageSwitcher
+                  locale={locale}
+                  variant="dropdown"
+                  onNavigate={() => setDisclosure(null)}
+                />
+              </div>
+            </div>
+
+            <div className="relative" onBlur={closeOnBlur}>
+              <button
+                ref={ctaRef}
+                type="button"
+                aria-expanded={teamOpen}
+                aria-controls={panelId}
+                onClick={() => setDisclosure(teamOpen ? null : "team")}
+                className="group inline-flex min-h-control cursor-pointer items-center gap-4 rounded-control bg-action-primary px-12 text-ui font-semibold whitespace-nowrap text-action-primary-fg transition-colors duration-(--motion-duration-fast) ease-(--motion-ease-out) hover:bg-action-primary-hover aria-expanded:bg-action-primary-hover"
+              >
+                {copy.cta}
+                <ChevronDownIcon className={disclosureIcon} />
+              </button>
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={panelTitleId}
+                inert={!teamOpen}
+                className={cx(disclosureSurface, "w-[22rem]", !teamOpen && disclosureClosed)}
+              >
+                <p id={panelTitleId} className="px-8 py-8 text-ui font-semibold text-ink-brand">
+                  {copy.helpTitle}
+                </p>
+                <HelpChips
+                  locale={locale}
+                  firstRef={firstChipRef}
+                  className="grid grid-cols-2 gap-4"
+                  onPick={() => setDisclosure(null)}
+                />
+              </div>
+            </div>
+          </div>
+
           <button
-            ref={ctaRef}
             type="button"
-            aria-expanded={panelOpen}
-            aria-controls={panelId}
-            onClick={() => (panelOpen ? closePanel(false) : setPanelOpen(true))}
-            data-surface={tone}
-            className={cx(
-              "group inline-flex min-h-control items-center gap-8 rounded-control border-2 px-16 text-button whitespace-nowrap transition-colors duration-(--motion-duration-fast) ease-(--motion-ease-out) [--focus-ring-edge:2px]",
-              tone === "dark"
-                ? "border-action-secondary-on-deep text-ink-on-deep hover:bg-surface-page hover:text-ink-brand"
-                : "border-action-secondary text-ink-brand hover:bg-surface-deep hover:text-ink-on-deep aria-expanded:bg-surface-deep aria-expanded:text-ink-on-deep",
-            )}
+            aria-expanded={drawerOpen}
+            aria-controls={drawerId}
+            onClick={openDrawer}
+            className={cx(navLink, "cursor-pointer gap-8 px-8 text-ui xl:hidden")}
           >
-            {copy.cta}
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-              focusable="false"
-              className="size-16 shrink-0 transition-transform duration-(--motion-duration-fast) group-aria-expanded:rotate-180"
-              style={{ strokeWidth: "var(--icon-stroke)" }}
-            >
-              <path d="M6 9l6 6 6-6" />
-            </svg>
+            <MenuIcon open={false} />
+            {copy.menu}
           </button>
-        </div>
-
-        {/* Mobile */}
-        <button
-          type="button"
-          aria-expanded={drawerOpen}
-          aria-controls={drawerId}
-          onClick={openDrawer}
-          data-surface={tone}
-          className={cx(
-            "inline-flex min-h-control items-center gap-8 rounded-control px-8 text-ui underline-offset-[0.35em] hover:underline xl:hidden",
-            tone === "dark" ? "text-ink-on-deep" : "text-ink",
-          )}
-        >
-          <MenuIcon open={false} />
-          {copy.menu}
-        </button>
-      </div>
-
-      {/* "How can we help?" panel (desktop). A disclosure, not a dialog. */}
-      <div
-        id={panelId}
-        hidden={!panelOpen}
-        className={cx(containerClass, "absolute inset-x-0 top-full hidden xl:block")}
-      >
-        <div
-          role="region"
-          aria-labelledby={panelTitleId}
-          data-surface="light"
-          className="ml-auto max-w-[calc(var(--space-96)*5)] rounded-b-panel border border-t-0 border-input bg-surface p-24 text-ink shadow-lift"
-        >
-          <p id={panelTitleId} className="mb-16 font-display text-h3 text-ink-brand">
-            {copy.helpTitle}
-          </p>
-          <HelpChips locale={locale} firstRef={firstChipRef} onPick={() => closePanel(false)} />
         </div>
       </div>
 
@@ -361,12 +328,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               <p className="mb-12 font-display text-h3 text-ink-brand">{copy.helpTitle}</p>
               <HelpChips locale={locale} onPick={closeDrawer} />
             </div>
-            <Button
-              href={anchors.buildTeam[locale]}
-              variant="secondary"
-              arrow
-              onClick={closeDrawer}
-            >
+            <Button href={anchors.buildTeam[locale]} arrow onClick={closeDrawer}>
               {copy.cta}
             </Button>
             <p

@@ -4,7 +4,7 @@ import { Hero } from "@/components/blocks/hero";
 import { ProofStrip } from "@/components/blocks/proof-strip";
 import { ReferenceCard } from "@/components/blocks/reference-card";
 import { TeamBuilder } from "@/components/blocks/team-builder";
-import { ArrowLink, Button, Card, Container, Section } from "@/components/ui";
+import { ArrowLink, Button, Container, Section } from "@/components/ui";
 import { homeCopy } from "@/lib/content/home";
 import { postById, postHref, posts } from "@/lib/content/insights";
 import { homeStoryIds, stories } from "@/lib/content/references";
@@ -32,6 +32,10 @@ export function homeMetadata(locale: Locale): Metadata {
 }
 
 const divider = "border-t border-input/40";
+const sectionSpace = "py-48 lg:py-64";
+const sectionTitle =
+  "text-[clamp(1.875rem,3vw,2.75rem)] leading-[1.12] tracking-[-0.025em] text-ink-brand";
+const rail = "grid gap-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-48";
 
 export function HomePage({ locale }: { locale: Locale }) {
   const c = homeCopy[locale];
@@ -48,7 +52,6 @@ export function HomePage({ locale }: { locale: Locale }) {
     <>
       <Hero
         underHeader
-        eyebrow={c.eyebrow}
         title={c.h1}
         lead={<span lang={c.answerLang}>{c.answer}</span>}
         primary={{ label: c.primary, href: anchors.buildTeam[locale] }}
@@ -58,38 +61,38 @@ export function HomePage({ locale }: { locale: Locale }) {
       </Hero>
 
       {/* Two intents (delivery plan, Website 1) */}
-      <Section ground="paper" id={ids.teams} aria-labelledby={`${ids.teams}-title`}>
-        <Container>
-          <h2 id={`${ids.teams}-title`} data-reveal="" className="text-ink-brand">
+      <Section
+        id={ids.teams}
+        aria-labelledby={`${ids.teams}-title`}
+        spacing="none"
+        className={sectionSpace}
+      >
+        <Container className={rail}>
+          <h2 id={`${ids.teams}-title`} className={sectionTitle}>
             {c.intentsTitle}
           </h2>
-          <ul className="mt-32 grid gap-24 md:grid-cols-2">
-            <li data-reveal="">
-              <Card
-                title={c.teamCard.title}
-                link={{ href: anchors.buildTeam[locale], label: c.teamCard.link }}
-                className="border border-input/40"
-              >
-                {c.teamCard.text}
-              </Card>
-            </li>
-            <li data-reveal="">
-              <Card
-                title={c.consultingCard.title}
-                link={{ href: anchors.consulting[locale], label: c.consultingCard.link }}
-                className="border border-input/40"
-              >
-                {c.consultingCard.text}
-              </Card>
-            </li>
-          </ul>
-          {/* AI-assisted engineering and data strip (7.6 item 3) [Copy] */}
-          <div
-            data-reveal=""
-            className="mt-32 flex flex-col gap-8 border-l-[3px] border-rule-accent py-4 pl-16 md:flex-row md:items-baseline md:gap-16"
-          >
-            <p className="text-ui text-ink">{c.aiStrip.title}</p>
-            <p className="text-body text-ink-secondary">{c.aiStrip.text}</p>
+          <div>
+            <ul className="grid border-y border-input/40 sm:grid-cols-2">
+              {[
+                { ...c.teamCard, href: anchors.buildTeam[locale] },
+                { ...c.consultingCard, href: anchors.consulting[locale] },
+              ].map((service) => (
+                <li
+                  key={service.href}
+                  className="grid content-start gap-8 border-input/40 py-24 max-sm:not-first:border-t sm:not-first:border-l sm:not-first:pl-24 sm:not-last:pr-24"
+                >
+                  <h3 className="text-ink-brand">{service.title}</h3>
+                  <p className="text-body text-ink-secondary">{service.text}</p>
+                  <ArrowLink href={service.href} className="justify-self-start">
+                    {service.link}
+                  </ArrowLink>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-24 grid gap-4 rounded-control bg-surface-cool px-16 py-12">
+              <p className="text-ui text-ink-brand">{c.aiStrip.title}</p>
+              <p className="text-body text-ink-secondary">{c.aiStrip.text}</p>
+            </div>
           </div>
         </Container>
       </Section>
@@ -98,18 +101,19 @@ export function HomePage({ locale }: { locale: Locale }) {
         ground="paper"
         id={ids.consulting}
         aria-labelledby={`${ids.consulting}-title`}
-        className={divider}
+        spacing="none"
+        className={`${divider} ${sectionSpace}`}
       >
-        <Container>
-          <div data-reveal="" className="max-w-measure">
-            <h2 id={`${ids.consulting}-title`} className="text-ink-brand">
+        <Container className={rail}>
+          <div className="max-w-measure">
+            <h2 id={`${ids.consulting}-title`} className={sectionTitle}>
               {c.consultingTitle}
             </h2>
-            <p className="mt-16 text-ink-secondary">{c.consultingIntro}</p>
+            <p className="mt-12 text-ink-secondary">{c.consultingIntro}</p>
           </div>
-          <div className="mt-32 grid gap-32 md:grid-cols-2">
+          <div className="grid gap-24 sm:grid-cols-2">
             {c.consultingGroups.map((g) => (
-              <div key={g.title} data-reveal="">
+              <div key={g.title} className="border-t border-input/40 pt-16">
                 <h3 className="text-ink-brand">{g.title}</h3>
                 <ul className="mt-16 grid gap-8">
                   {g.items.map((item) => (
@@ -128,18 +132,26 @@ export function HomePage({ locale }: { locale: Locale }) {
         </Container>
       </Section>
 
-      <Section ground="paper" id={ids.how} aria-labelledby={`${ids.how}-title`} className={divider}>
+      <Section
+        id={ids.how}
+        aria-labelledby={`${ids.how}-title`}
+        spacing="none"
+        className={`${divider} ${sectionSpace}`}
+      >
         <Container>
-          <div data-reveal="" className="max-w-measure">
-            <h2 id={`${ids.how}-title`} className="text-ink-brand">
+          <div className="max-w-measure">
+            <h2 id={`${ids.how}-title`} className={sectionTitle}>
               {c.howTitle}
             </h2>
-            <p className="mt-16 text-ink-secondary">{c.howIntro}</p>
+            <p className="mt-12 text-ink-secondary">{c.howIntro}</p>
           </div>
-          <ol className="mt-48 grid gap-32 md:grid-cols-3">
+          <ol className="mt-32 grid gap-24 md:grid-cols-3">
             {c.howSteps.map((s, i) => (
-              <li key={s.title} data-reveal="" className="border-t-2 border-action-secondary pt-16">
-                <span aria-hidden="true" className="font-display text-proof text-ink-brand">
+              <li key={s.title} className="border-t border-action-secondary pt-16">
+                <span
+                  aria-hidden="true"
+                  className="font-display text-h2 text-ink-brand tabular-nums"
+                >
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-8 text-ink">{s.title}</h3>
@@ -147,42 +159,34 @@ export function HomePage({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ol>
-          {/* Reserved "Your Nordic lead" block (M5 in 4.7) */}
-          <div
-            data-reveal=""
-            className="mt-48 grid gap-16 rounded-control border border-dashed border-input p-24 sm:grid-cols-[auto_1fr] sm:items-center"
-          >
-            <div
-              aria-hidden="true"
-              className="grid size-[calc(var(--space-64)+var(--space-32))] place-items-center rounded-full bg-surface-subtle text-ui text-ink-meta"
-            >
-              [Demo]
-            </div>
-            <div>
-              <h3 className="text-ink-brand">{c.leadBlock.title}</h3>
-              <p className="mt-8 text-ink-secondary">{c.leadBlock.text}</p>
-            </div>
+          <div className="mt-24 grid gap-8 rounded-control bg-surface-cool px-16 py-12 sm:grid-cols-[auto_1fr] sm:items-baseline sm:gap-16">
+            <h3 className="text-ui text-ink-brand">{c.leadBlock.title}</h3>
+            <p className="text-body text-ink-secondary">{c.leadBlock.text}</p>
           </div>
         </Container>
       </Section>
 
-      <Section ground="birch" aria-labelledby="home-references-title">
+      <Section
+        ground="birch"
+        aria-labelledby="home-references-title"
+        spacing="none"
+        className={sectionSpace}
+      >
         <Container>
-          <div data-reveal="" className="max-w-measure">
-            <h2 id="home-references-title" className="text-ink-brand">
-              {c.referencesTitle}
-            </h2>
-            <p className="mt-16 text-ink-secondary">{c.referencesIntro}</p>
+          <div className="flex flex-wrap items-end justify-between gap-x-24 gap-y-8">
+            <div className="max-w-measure">
+              <h2 id="home-references-title" className={sectionTitle}>
+                {c.referencesTitle}
+              </h2>
+              <p className="mt-12 text-ink-secondary">{c.referencesIntro}</p>
+            </div>
+            <ArrowLink href={pages.references[locale]}>{c.allReferences}</ArrowLink>
           </div>
           <ul className="mt-32 grid gap-24 sm:grid-cols-2 lg:grid-cols-3">
             {homeStories.map((story) => {
               const post = story.relatedPost ? postById(story.relatedPost) : undefined;
               return (
-                <li
-                  key={story.id}
-                  data-reveal=""
-                  className="row-span-2 grid grid-rows-subgrid gap-y-12"
-                >
+                <li key={story.id} className="row-span-2 grid grid-rows-subgrid gap-y-12">
                   <ReferenceCard
                     story={story}
                     locale={locale}
@@ -194,36 +198,33 @@ export function HomePage({ locale }: { locale: Locale }) {
               );
             })}
           </ul>
-          <p className="mt-32">
-            <ArrowLink href={pages.references[locale]}>{c.allReferences}</ArrowLink>
-          </p>
         </Container>
       </Section>
 
-      <Section ground="paper" aria-labelledby="home-insights-title">
+      <Section aria-labelledby="home-insights-title" spacing="none" className={sectionSpace}>
         <Container>
-          <h2 id="home-insights-title" data-reveal="" className="text-ink-brand">
-            {c.insightsTitle}
-          </h2>
+          <div className="flex flex-wrap items-end justify-between gap-x-24 gap-y-8">
+            <h2 id="home-insights-title" className={sectionTitle}>
+              {c.insightsTitle}
+            </h2>
+            <ArrowLink href={pages.insights[locale]}>
+              {locale === "fi" ? "Kaikki artikkelit" : "All insights"}
+            </ArrowLink>
+          </div>
           <ul className="mt-32 grid gap-24 sm:grid-cols-2 lg:grid-cols-3">
             {posts.slice(0, 3).map((post) => (
-              <li key={post.id} data-reveal="">
+              <li key={post.id}>
                 <ArticleCard post={post} locale={locale} />
               </li>
             ))}
           </ul>
-          <p className="mt-32">
-            <ArrowLink href={pages.insights[locale]}>
-              {locale === "fi" ? "Kaikki artikkelit" : "All insights"}
-            </ArrowLink>
-          </p>
         </Container>
       </Section>
 
       {/* Team-builder band: the page's one Spruce band (6.4.1) */}
       <Section ground="spruce" id={ids.build} aria-labelledby={`${ids.build}-title`}>
         <Container>
-          <div data-reveal="" className="mx-auto mb-32 max-w-measure text-center">
+          <div className="mx-auto mb-32 max-w-measure text-center">
             <h2 id={`${ids.build}-title`} tabIndex={-1} className="text-ink-on-deep">
               {tb.title}
             </h2>
@@ -233,15 +234,15 @@ export function HomePage({ locale }: { locale: Locale }) {
         </Container>
       </Section>
 
-      <Section ground="paper" aria-labelledby="home-faq-title">
-        <Container className="max-w-[calc(var(--space-96)*8+2*var(--layout-gutter))]">
-          <h2 id="home-faq-title" data-reveal="" className="text-ink-brand">
+      <Section aria-labelledby="home-faq-title" spacing="none" className={sectionSpace}>
+        <Container className={rail}>
+          <h2 id="home-faq-title" className={sectionTitle}>
             {c.faqTitle}
           </h2>
-          <div className="mt-32 border-t border-input/40">
+          <div className="border-t border-input/40">
             {c.faq.map((item) => (
-              <details key={item.q} className="group border-b border-input/40">
-                <summary className="flex min-h-control cursor-pointer list-none items-center justify-between gap-16 rounded-control py-16 font-display text-h3 text-ink [&::-webkit-details-marker]:hidden">
+              <details key={item.q} className="group border-b border-input/40 open:bg-surface-cool">
+                <summary className="flex min-h-control cursor-pointer list-none items-center justify-between gap-16 rounded-control px-12 py-16 font-display text-h3 text-ink-brand transition-colors duration-(--motion-duration-fast) hover:bg-surface-cool [&::-webkit-details-marker]:hidden">
                   <span className="min-w-0">{item.q}</span>
                   <svg
                     viewBox="0 0 24 24"
@@ -249,27 +250,28 @@ export function HomePage({ locale }: { locale: Locale }) {
                     stroke="currentColor"
                     strokeLinecap="round"
                     aria-hidden="true"
-                    className="size-24 shrink-0 transition-transform duration-(--motion-duration-base) ease-(--motion-ease-out) group-open:rotate-45"
+                    className="size-24 shrink-0 transition-transform duration-(--motion-duration-fast) ease-(--motion-ease-out) group-open:rotate-45"
                     style={{ strokeWidth: "var(--icon-stroke)" }}
                   >
                     <path d="M12 5v14M5 12h14" />
                   </svg>
                 </summary>
-                <p className="max-w-measure pb-24 text-body text-ink-secondary">{item.a}</p>
+                <p className="max-w-measure px-12 pb-16 text-body text-ink-secondary">{item.a}</p>
               </details>
             ))}
           </div>
         </Container>
       </Section>
 
-      <Section ground="paper" aria-labelledby="home-closing-title" className={divider}>
+      <Section
+        aria-labelledby="home-closing-title"
+        spacing="none"
+        className={`${divider} ${sectionSpace}`}
+      >
         <Container>
-          <div
-            data-reveal=""
-            className="flex flex-col gap-24 md:flex-row md:items-center md:justify-between"
-          >
+          <div className="flex flex-col gap-24 md:flex-row md:items-center md:justify-between">
             <div className="max-w-measure">
-              <h2 id="home-closing-title" className="text-ink-brand">
+              <h2 id="home-closing-title" className={sectionTitle}>
                 {c.closingTitle}
               </h2>
               <p className="mt-12 text-ink-secondary">{c.closingText}</p>

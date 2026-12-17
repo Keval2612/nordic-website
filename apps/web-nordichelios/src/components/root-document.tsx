@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import { inter, montserrat } from "@/lib/fonts";
+import { manrope } from "@/lib/fonts";
 import { frameCopy } from "@/lib/copy";
 import type { Locale } from "@/lib/i18n";
 import { PrototypeStrip } from "@/components/prototype-strip";
@@ -31,7 +31,7 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
   return (
     <html
       lang={locale}
-      className={`${montserrat.variable} ${inter.variable} antialiased`}
+      className={`${manrope.variable} antialiased`}
       // The motion script may add data-motion before hydration.
       suppressHydrationWarning
     >
@@ -40,7 +40,14 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
         {/* Applies a stored "Reduce motion" choice before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: motionInitScript }} />
       </head>
-      <body className="flex min-h-dvh flex-col bg-surface-page font-sans text-body text-ink">
+      {/* suppressHydrationWarning covers this element's own attributes only:
+          browser extensions (for example ColorZilla's cz-shortcut-listen)
+          add attributes to <body> before React hydrates. Children are
+          still checked. */}
+      <body
+        suppressHydrationWarning
+        className="flex min-h-dvh flex-col bg-surface-page font-sans text-body text-ink"
+      >
         {/* First focusable element on every page (PRD 6.1, 9.1). */}
         <a
           href="#main-content"

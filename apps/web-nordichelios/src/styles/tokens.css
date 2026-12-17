@@ -160,8 +160,8 @@
   /* ------------------------------------------------------------------ */
 
   /* Families. The source variables come from next/font (src/lib/fonts.ts). */
-  --font-family-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
-  --font-family-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-family-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-family-body: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
   /* Type scale: size / line height. Sizes in rem (16px base). */
   --type-display-size: 3rem; /* H1 desktop, 48px */
@@ -242,10 +242,11 @@
   --radius-panel: 16px;
 
   /* Weights: font-regular, font-medium, font-semibold.
-     Montserrat only at 500 to 600 (P6). */
+     Manrope: 400 body, 500 nav, 600 buttons and section headings, 700 H1. */
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
+  --font-weight-bold: 700; /* H1 */
 
   /* Tracking: tracking-tight, tracking-snug, tracking-normal */
   --tracking-tight: -0.02em; /* H1, H2, proof figures */
@@ -339,7 +340,7 @@
   --container-page: var(--layout-container);
   --container-measure: var(--type-body-measure);
 
-  /* Families: font-display (Montserrat), font-sans (Inter) */
+  /* Families: font-display and font-sans, both Manrope */
   --font-sans: var(--font-family-body);
   --font-display: var(--font-family-display);
 
@@ -349,12 +350,12 @@
   --text-display: var(--type-display-size);
   --text-display--line-height: var(--type-display-line-height);
   --text-display--letter-spacing: var(--tracking-tight);
-  --text-display--font-weight: var(--font-weight-semibold);
+  --text-display--font-weight: var(--font-weight-bold);
 
   --text-display-mobile: var(--type-display-mobile-size);
   --text-display-mobile--line-height: var(--type-display-line-height);
   --text-display-mobile--letter-spacing: var(--tracking-tight);
-  --text-display-mobile--font-weight: var(--font-weight-semibold);
+  --text-display-mobile--font-weight: var(--font-weight-bold);
 
   --text-h2: var(--type-h2-size);
   --text-h2--line-height: var(--type-h2-line-height);

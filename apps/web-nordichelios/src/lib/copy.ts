@@ -166,35 +166,100 @@ export const english = {
   /** [Verify: entity name, from the legal baseline, delivery plan S2] */
   copyright: "© 2026 [legal entity, Verify]",
   /**
-   * Sister brands (PRD 6.5.1). Descriptions follow the PRD's "description
-   * direction" column [Copy]. Links go to each home page (PRD 2.4 rule 5)
-   * and open in the same tab.
+   * Footer "Our partners" map (Proposed, owner request 17 Dec 2026; replaces
+   * the PRD 6.5.1 sister-brand list and the office blocks; layout after the
+   * locations map on https://netcompany.com/, checked 17 Dec 2026).
+   *
+   * Every fact below was read on the company's own site on 17 Dec 2026.
+   * Logos are the files each site serves in its header (public/partners/).
+   * Marker positions are the published office cities (lat, lon).
+   * Links go to each home page (PRD 2.4 rule 5) and open in the same tab.
    */
-  sisterBrands: [
+  partnersTitle: "Our partners",
+  partnersMapLabel: "Partners on the map",
+  closePartnerDetails: "Close company details",
+  partners: [
     {
-      name: "Helios",
-      description: "Group services and full case studies",
-      href: "https://heliossolutions.co/",
-      domain: "heliossolutions.co",
-    },
-    {
+      id: "helios-benelux",
       name: "Helios Benelux",
-      description: "The group's Dutch market team",
+      // Legal name from the footer of heliosbenelux.nl.
+      fullName: "Helios Benelux B.V.",
+      location: "Netherlands",
+      /*
+       * [Verify] Two sources disagree, so no street address is shown:
+       * heliosbenelux.nl/channel-partner/hs-techbuddy (footer, 2023):
+       * Edisonbaan 14a, 3439 MN Nieuwegein. Creditsafe register entry
+       * (KvK 81940335): Luxemburgstraat 29, 2552 's-Gravenhage.
+       */
+      address: null,
       href: "https://heliosbenelux.nl/",
       domain: "heliosbenelux.nl",
+      logo: { src: "/partners/helios-benelux.png", width: 295, height: 56 },
+      // Nieuwegein, the city on the company's own site.
+      lat: 52.03,
+      lon: 5.08,
+      markerPlacement: "west",
     },
     {
+      id: "swiss-helios",
+      name: "Swiss Helios",
+      // Legal name from heliossolutions.co ("SwissHelios LLC").
+      fullName: "SwissHelios LLC",
+      location: "Epalinges (Lausanne), Switzerland",
+      // swisshelios.com and heliossolutions.co/connect-with-us/.
+      address: ["Route du Village 4", "1066 Epalinges", "Switzerland"],
+      href: "https://www.swisshelios.com/",
+      domain: "swisshelios.com",
+      logo: { src: "/partners/swisshelios.png", width: 871, height: 191 },
+      lat: 46.55,
+      lon: 6.67,
+      markerPlacement: "south",
+      mapLocation: "Epalinges, Switzerland",
+    },
+    {
+      id: "marici",
       name: "Marici",
-      description: "Remote development and product studio",
+      // Full name from heliossolutions.co ("Marici Technology Solutions").
+      fullName: "Marici Technology Solutions",
+      location: "Seattle, United States",
+      // marici.io footer.
+      address: ["1420 Terry Ave #502", "Seattle, WA 98101", "United States"],
       href: "https://marici.io/",
       domain: "marici.io",
+      logo: { src: "/partners/marici.png", width: 250, height: 67 },
+      lat: 47.61,
+      lon: -122.33,
+      markerPlacement: "center",
     },
     {
-      name: "SOL BI",
-      description: "The group's generative-AI business intelligence product",
-      href: "https://solbi.ai/",
-      domain: "solbi.ai",
+      id: "helios-solutions",
+      name: "Helios Solutions",
+      fullName: "Helios Solutions",
+      location: "Vadodara, India",
+      // heliossolutions.co/connect-with-us/.
+      address: ["802 Iscon Atria 2, Gotri Road", "Vadodara 390021, Gujarat", "India"],
+      href: "https://www.heliossolutions.co/",
+      domain: "heliossolutions.co",
+      logo: { src: "/partners/helios-solutions.png", width: 266, height: 47 },
+      lat: 22.31,
+      lon: 73.14,
+      markerPlacement: "center",
     },
   ],
   stubBody: "Content arrives in step 6",
+} as const;
+
+// Nordic Helios is shown on the map alongside the four partner records.
+export const nordicHeliosMapLocation = {
+  id: "nordic-helios",
+  name: "Nordic Helios",
+  fullName: "Nordic Helios",
+  location: "Tampere, Finland",
+  address: null,
+  href: "https://nordichelios.com/",
+  domain: "nordichelios.com",
+  logo: { src: "/brand/nordic-helios-logo-white.png", width: 206, height: 54 },
+  lat: 61.5,
+  lon: 23.76,
+  markerPlacement: "northEast",
 } as const;

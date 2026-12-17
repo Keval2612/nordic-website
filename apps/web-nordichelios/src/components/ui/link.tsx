@@ -28,7 +28,7 @@ const toneClass: Record<Tone, string> = {
    little on hover. Durations are motion tokens, so it is instant under
    reduced motion. */
 const underline =
-  "underline decoration-1 underline-offset-[0.15em] transition-[text-decoration-thickness,text-underline-offset] duration-(--motion-duration-fast) ease-(--motion-ease-out) hover:decoration-2 hover:underline-offset-[0.25em] data-[preview=hover]:decoration-2 data-[preview=hover]:underline-offset-[0.25em]";
+  "underline decoration-1 underline-offset-[0.15em] transition-[text-decoration-thickness,text-underline-offset] duration-(--motion-duration-fast) ease-(--motion-ease-out) hover:decoration-2 hover:underline-offset-[0.25em] focus-visible:decoration-2 data-[preview=hover]:decoration-2 data-[preview=hover]:underline-offset-[0.25em]";
 
 export function TextLink({ tone, className, ...rest }: LinkProps) {
   return (

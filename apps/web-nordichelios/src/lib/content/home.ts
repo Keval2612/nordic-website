@@ -16,7 +16,6 @@ type Card = { title: string; text: string; link: string };
 export type HomeCopy = {
   metaTitle: string;
   metaDescription: string;
-  eyebrow: string;
   h1: string;
   answer: string;
   /** Set when the answer is English on a Finnish page. */
@@ -74,7 +73,6 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     metaTitle: "Software teams for Nordic companies | Nordic Helios",
     metaDescription:
       "Dedicated software teams and tech consulting for Nordic companies: a Nordic architect and project manager, plus a remote team in India.",
-    eyebrow: "Nordic lead, remote team in India",
     h1: "Software teams for Nordic companies, led by a Nordic architect",
     answer:
       "Nordic Helios is a Finnish-Indian software company. We build dedicated software teams and give tech consulting to Nordic companies. Each team pairs a Nordic technical architect and project manager with a remote team in India that you choose. Nordic Helios is part of Helios Group.",
@@ -167,7 +165,6 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     metaTitle: "Ohjelmistotiimit pohjoismaisille yrityksille | Nordic Helios",
     metaDescription:
       "Omat ohjelmistotiimit ja teknologiakonsultointi pohjoismaisille yrityksille: pohjoismainen arkkitehti ja projektipäällikkö sekä etätiimi Intiassa.",
-    eyebrow: "Pohjoismainen vetäjä, etätiimi Intiassa",
     h1: "Ohjelmistotiimit pohjoismaisille yrityksille, pohjoismaisen arkkitehdin johdolla",
     // The copy file has no Finnish direct answer: it stays English (PRD 8.5).
     answer:

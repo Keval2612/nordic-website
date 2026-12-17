@@ -1,24 +1,14 @@
-import { Inter, Montserrat } from "next/font/google";
+import { Manrope } from "next/font/google";
 
 /*
- * Fonts per PRD 4.4. next/font downloads the files at build time and
- * self-hosts them as WOFF2. Latin Extended covers ä, ö and å.
+ * Font: Manrope for headings, body and UI (Proposed: departs from the
+ * brand kit's Montserrat + Inter pair). next/font downloads the files at
+ * build time and self-hosts them as WOFF2. Latin Extended covers ä, ö and å.
+ * Variable font: covers 400 (body), 500 (nav), 600 (buttons, section
+ * headings) and 700 (major headings). Preloaded, because the H1 uses it.
  */
-
-// Display and headings: Montserrat 500 to 600 only (PRD 4.4.1, P6).
-// Preloaded, because the H1 uses it (PRD 4.4.2).
-export const montserrat = Montserrat({
-  subsets: ["latin", "latin-ext"],
-  weight: ["500", "600"],
-  display: "swap",
-  variable: "--font-montserrat",
-});
-
-// Body and UI: Inter as a variable font (covers 400 and 600).
-// Not preloaded: only the H1 font is preloaded (PRD 4.4.2).
-export const inter = Inter({
+export const manrope = Manrope({
   subsets: ["latin", "latin-ext"],
   display: "swap",
-  variable: "--font-inter",
-  preload: false,
+  variable: "--font-manrope",
 });
