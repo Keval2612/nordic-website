@@ -5,7 +5,7 @@ import { english, frameCopy } from "@/lib/copy";
 import type { Locale } from "@/lib/i18n";
 import { pages } from "@/lib/routes";
 import { LanguageSwitcher } from "./language-switcher";
-import { Logo, SunMark } from "./logo";
+import { Logo } from "./logo";
 
 /*
  * Footer (PRD 6.5, wireframe 7.5), all on Navy, with step 5 patterns
@@ -52,7 +52,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       <Container>
         <section aria-labelledby="group-block-title" className="py-64" data-reveal="">
           <div className="flex items-center gap-12">
-            <SunMark className="size-32" />
             <h2 id="group-block-title" className="text-h2">
               {copy.groupTitle}
             </h2>

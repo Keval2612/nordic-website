@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { SunMark } from "@/components/site/logo";
 import { ArrowLink, Container, Section } from "@/components/ui";
 import type { Locale } from "@/lib/i18n";
 import { pages } from "@/lib/routes";
@@ -74,8 +73,7 @@ export function ErrorPage({ kind, locale }: { kind: ErrorKind; locale: Locale })
     <Section ground="frost">
       <Container>
         <div className="max-w-measure">
-          <SunMark className="size-64 text-ink-brand" />
-          <p className="mt-24 text-ui font-regular text-ink-meta">{kind}</p>
+          <p className="text-ui font-regular text-ink-meta">{kind}</p>
           <h1 className="mt-8 text-ink-brand">{c[kind].h1}</h1>
           <p className="mt-16 text-body text-ink-secondary">{c[kind].text}</p>
           <nav aria-label={c.links} className="mt-32">
